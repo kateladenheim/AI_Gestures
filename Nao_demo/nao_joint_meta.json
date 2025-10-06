@@ -1,0 +1,205 @@
+{
+  "units": "degrees",
+  "joints": {
+    "HeadYaw": {
+      "min": -118.0,
+      "max": 118.0,
+      "home": 0.0
+    },
+    "HeadPitch": {
+      "min": -35.0,
+      "max": 29.0,
+      "home": -11.0
+    },
+    "RShoulderPitch": {
+      "min": -118.0,
+      "max": 118.0,
+      "home": 87.0
+    },
+    "RShoulderRoll": {
+      "min": -75.0,
+      "max": 17.0,
+      "home": -5.0
+    },
+    "RElbowYaw": {
+      "min": -118.0,
+      "max": 118.0,
+      "home": 66.0
+    },
+    "RElbowRoll": {
+      "min": 0.0,
+      "max": 88.0,
+      "home": 23.0
+    },
+    "RWristYaw": {
+      "min": -104.0,
+      "max": 104.0,
+      "home": 9.0
+    },
+    "RPhalanx1": {
+      "min": 0.0,
+      "max": 57.0,
+      "home": 17.0
+    },
+    "RPhalanx2": {
+      "min": 0.0,
+      "max": 57.0,
+      "home": 17.0
+    },
+    "RPhalanx3": {
+      "min": 0.0,
+      "max": 57.0,
+      "home": 17.0
+    },
+    "RPhalanx4": {
+      "min": 0.0,
+      "max": 57.0,
+      "home": 17.0
+    },
+    "RPhalanx5": {
+      "min": 0.0,
+      "max": 57.0,
+      "home": 17.0
+    },
+    "RPhalanx6": {
+      "min": 0.0,
+      "max": 57.0,
+      "home": 17.0
+    },
+    "RPhalanx7": {
+      "min": 0.0,
+      "max": 57.0,
+      "home": 17.0
+    },
+    "RPhalanx8": {
+      "min": 0.0,
+      "max": 57.0,
+      "home": 17.0
+    },
+    "LShoulderPitch": {
+      "min": -118.0,
+      "max": 118.0,
+      "home": 87.0
+    },
+    "LShoulderRoll": {
+      "min": -17.0,
+      "max": 75.0,
+      "home": 6.0
+    },
+    "LElbowYaw": {
+      "min": -118.0,
+      "max": 118.0,
+      "home": -67.0
+    },
+    "LElbowRoll": {
+      "min": -88.0,
+      "max": 0.0,
+      "home": -22.0
+    },
+    "LWristYaw": {
+      "min": -104.0,
+      "max": 104.0,
+      "home": 8.0
+    },
+    "LPhalanx1": {
+      "min": 0.0,
+      "max": 57.0,
+      "home": 17.0
+    },
+    "LPhalanx2": {
+      "min": 0.0,
+      "max": 57.0,
+      "home": 17.0
+    },
+    "LPhalanx3": {
+      "min": 0.0,
+      "max": 57.0,
+      "home": 17.0
+    },
+    "LPhalanx4": {
+      "min": 0.0,
+      "max": 57.0,
+      "home": 17.0
+    },
+    "LPhalanx5": {
+      "min": 0.0,
+      "max": 57.0,
+      "home": 17.0
+    },
+    "LPhalanx6": {
+      "min": 0.0,
+      "max": 57.0,
+      "home": 17.0
+    },
+    "LPhalanx7": {
+      "min": 0.0,
+      "max": 57.0,
+      "home": 17.0
+    },
+    "LPhalanx8": {
+      "min": 0.0,
+      "max": 57.0,
+      "home": 17.0
+    },
+    "RHipYawPitch": {
+      "min": -65.0,
+      "max": 42.0,
+      "home": -11.0
+    },
+    "RHipRoll": {
+      "min": -42.0,
+      "max": 25.0,
+      "home": -1.0
+    },
+    "RHipPitch": {
+      "min": -101.0,
+      "max": 27.0,
+      "home": 11.0
+    },
+    "RKneePitch": {
+      "min": -5.0,
+      "max": 121.0,
+      "home": -5.0
+    },
+    "RAnklePitch": {
+      "min": -67.0,
+      "max": 53.0,
+      "home": 2.0
+    },
+    "RAnkleRoll": {
+      "min": -44.0,
+      "max": 22.0,
+      "home": 1.0
+    },
+    "LHipYawPitch": {
+      "min": -65.0,
+      "max": 42.0,
+      "home": -11.0
+    },
+    "LHipRoll": {
+      "min": -21.0,
+      "max": 45.0,
+      "home": 2.0
+    },
+    "LHipPitch": {
+      "min": -101.0,
+      "max": 27.0,
+      "home": 13.0
+    },
+    "LKneePitch": {
+      "min": -5.0,
+      "max": 121.0,
+      "home": -5.0
+    },
+    "LAnklePitch": {
+      "min": -68.0,
+      "max": 52.0,
+      "home": 1.0
+    },
+    "LAnkleRoll": {
+      "min": -22.0,
+      "max": 44.0,
+      "home": -3.0
+    }
+  }
+}

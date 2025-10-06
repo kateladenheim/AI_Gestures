@@ -1,0 +1,131 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/softbank/nao/protos/Nao.proto"
+
+WorldInfo {
+  info [
+    "Aldebaran's Nao H25 V5.0"
+    "NAO is a programmable, 57-cm tall humanoid robot."
+    "The body has 25 degrees of freedom (DOF)."
+    "The sensors include 2 cameras, 4 microphones, sonar rangefinder, 2 IR emitters and receivers, 1 inertial board, and 8 pressure sensors."
+  ]
+  title "Aldebaran's Nao"
+  basicTimeStep 20
+  FPS 20
+  contactProperties [
+    ContactProperties {
+      material1 "NAO foot material"
+      coulombFriction [
+        7
+      ]
+      bounce 0.3
+      bounceVelocity 0.003
+    }
+  ]
+}
+Viewpoint {
+  # front-facing viewpoint: positioned in front of NAO, looking towards it
+  orientation -0.01 -0.01 1 4.73
+  position -0.14 2 0.35
+  follow "NAO"
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+Floor {
+  rotation 0 0 1 1.57079632679
+  size 25 25
+  tileSize 0.8 0.8
+}
+Nao {
+  hidden position_0_0 -0.002999529681802937
+  hidden position2_0_0 -0.18997069868919644
+  hidden position_0_1 1.5184365531641464
+  hidden position2_0_1 -0.10471969283393928
+  hidden position_0_2 1.5290257730136767
+  hidden position2_0_2 0.10712950996379891
+  hidden position_0_3 -0.19500227199531975
+  hidden position_0_4 -0.19496180213417197
+  hidden rotation_11 -0.0014995784865195073 -0.999874994593639 -0.01573996349211298 0.18999430639973353
+  hidden rotation_18 -0.052256514207912524 0.9971142845791696 -0.05506687035785699 1.5213226940599496
+  hidden position_18_0 1.1519173786217112
+  hidden rotation_19 1 0 0 1.1519173786217112
+  hidden position_19_0 0.40142567933799816
+  hidden rotation_20 0 0 1 0.4014256793379976
+  hidden position_20_0 0.15707966556347155
+  hidden rotation_21 1 0 0 0.15707966556347158
+  hidden position_21_0 7.480471797549626e-11
+  hidden position_21_1 7.480371077485283e-11
+  hidden position_21_2 -8.113509863960644e-12
+  hidden rotation_22 0 1 0 0.9599999997797478
+  hidden position_22_0 3.3966301095244164e-11
+  hidden rotation_23 0 1 0 0.9599999998976632
+  hidden position_23_0 3.871627538083366e-12
+  hidden rotation_25 0 0.9999999999999999 0 0.9599999997797516
+  hidden position_25_0 3.396921838332275e-11
+  hidden rotation_26 0 1 0 0.9599999998976617
+  hidden position_26_0 3.873252180412126e-12
+  hidden position_28_0 1.2690519042404316e-11
+  hidden rotation_29 0 -1 0 0.9599999999654629
+  hidden rotation_30 0.053455917439904105 0.9970134791068871 0.05573676856293988 1.532014335712793
+  hidden position_30_0 -1.1828541260653365
+  hidden rotation_31 -1 0 0 1.1828541260653365
+  hidden position_31_0 -0.38816023982345177
+  hidden rotation_32 0 0 -1 0.3881602398234515
+  hidden position_32_0 0.1399788104180134
+  hidden rotation_33 0.9999999999999999 0 0 0.13997881041801463
+  hidden position_33_0 0.2979962721978003
+  hidden position_33_1 0.2979962721977649
+  hidden position_33_2 0.2979962717933427
+  hidden rotation_34 0 1 0 0.6620037278021997
+  hidden position_34_0 0.2979962720630915
+  hidden rotation_35 0 1 0 0.6620037279369088
+  hidden position_35_0 0.2979962719020251
+  hidden rotation_36 0 1 0 0.6620037280979744
+  hidden rotation_37 0 1 0 0.6620037278022346
+  hidden position_37_0 0.2979962720630816
+  hidden rotation_38 0 1 0 0.6620037279369176
+  hidden position_38_0 0.2979962719020241
+  hidden rotation_39 0 1 0 0.662003728097975
+  hidden rotation_40 0 1 0 0.29799627179334254
+  hidden position_40_0 0.2979962718815148
+  hidden rotation_41 0 -1 0 0.6620037281184857
+  hidden rotation_42 0 -0.7071067811865476 -0.7071067811865476 0.19500227199531872
+  hidden position_42_0 -0.020997798909203846
+  hidden rotation_43 -1 0 0 0.020997798909202767
+  hidden position_43_0 0.20380294543154062
+  hidden rotation_44 0 1 0 0.20380294543154148
+  hidden position_44_0 -0.09166286441893039
+  hidden rotation_45 0 -1 0 0.09166286441893075
+  hidden position_45_0 0.03683421296220473
+  hidden rotation_46 0 1 0 0.03683421296220488
+  hidden position_46_0 0.028991649563219136
+  hidden rotation_47 0.9999999999999999 0 0 0.028991649563214518
+  hidden translation_48 0.020046910556707764 -0.006985710839262055 -0.040914629507296144
+  hidden rotation_48 -3.1057752655520575e-06 -1.483946665169123e-06 -0.9999999999940762 3.1415843822931837
+  hidden rotation_52 0 -0.7071067811865476 0.7071067811865476 0.19496180213417183
+  hidden position_52_0 0.040997501681137284
+  hidden rotation_53 1 0 0 0.04099750168113682
+  hidden position_53_0 0.2389819216274628
+  hidden rotation_54 0 1 0 0.23898192162746223
+  hidden position_54_0 -0.08865958668446527
+  hidden rotation_55 0 -1 0 0.08865958668446557
+  hidden position_55_0 0.03382865970798296
+  hidden rotation_56 0 1 0 0.033828659707981525
+  hidden position_56_0 -0.050987201042005416
+  hidden rotation_57 -1 0 0 0.050987201042009274
+  hidden translation_58 0.019952594806979973 0.006999738152195192 -0.040935735309889865
+  hidden rotation_58 1.908397045833022e-06 1.3484928958832227e-06 -0.99999999999727 3.1415921696512967
+  translation -0.11091483565911256 0.35412826410147247 0.33341069869261375
+  rotation 0.018855101199777676 -0.014622575396190258 0.9997152921944971 1.5906328712004618
+  controller "gesture_control"
+}
+Robot {
+  name "Supervisor"
+  controller "ochestrator_supervisor"
+  supervisor TRUE
+}

@@ -1,0 +1,21 @@
+{
+  "total_seconds": 7.2,
+  "fell": false,
+  "min_height_m": 0.0,
+  "skeleton_npz": "/Users/kevinsabbe/Documents/AI_Gestures/Nao_demo/similarity/outputs/robot_skeleton_20250922T215920Z.npz",
+  "skeleton_joints": [
+    "head",
+    "r_shoulder",
+    "r_elbow",
+    "r_wrist",
+    "l_shoulder",
+    "l_elbow",
+    "l_wrist",
+    "r_hip",
+    "r_knee",
+    "r_ankle",
+    "l_hip",
+    "l_knee",
+    "l_ankle"
+  ]
+}

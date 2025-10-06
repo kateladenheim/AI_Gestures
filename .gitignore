@@ -1,0 +1,8 @@
+videos/
+.cursorignore
+.venv
+.cursor
+meshes/
+.vscode
+.DS_Store
+
