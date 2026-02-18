@@ -1,8 +1,10 @@
 videos/
-.cursorignore
 .venv
 .cursor
-meshes/
 .vscode
 .DS_Store
-
+*.pyc
+*.motion
+*.npz
+SAMI_demo/
+Kinova_demo/

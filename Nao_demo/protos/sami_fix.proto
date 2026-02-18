@@ -1,0 +1,1355 @@
+#VRML_SIM R2025a utf8
+# license: Apache License 2.0
+# license url: http://www.apache.org/licenses/LICENSE-2.0
+# This is a proto file for Webots for the sami
+# Extracted from: /Users/kevinsabbe/Documents/AI_Gestures/sami.urdf
+
+PROTO sami_fix [
+  field  SFVec3f     translation     0 0 0
+  field  SFRotation  rotation        0 0 1 0
+  field  SFString    name            "sami_fix"  # Is `Robot.name`.
+  field  SFBool      enablePhysics    FALSE  # Is `Robot.enablePhysics`
+  field  SFBool      enableBoundingObject FALSE #Is `Robot.enableBoundingObject`
+  field  SFString    controller      "void"  # Is `Robot.controller`.
+  field  MFString    controllerArgs  []      # Is `Robot.controllerArgs`.
+  field  SFString    customData      ""      # Is `Robot.customData`.
+  field  SFBool      supervisor      FALSE   # Is `Robot.supervisor`.
+  field  SFBool      synchronization TRUE    # Is `Robot.synchronization`.
+  field  SFBool      selfCollision   FALSE   # Is `Robot.selfCollision`.
+]
+{
+  Robot {
+    translation IS translation
+    rotation IS rotation
+    controller IS controller
+    controllerArgs IS controllerArgs
+    customData IS customData
+    supervisor IS supervisor
+    synchronization IS synchronization
+    selfCollision IS selfCollision
+    children [
+      Transform {
+        scale 0.001000 0.001000 0.001000
+        children [
+          Shape {
+            appearance PBRAppearance {
+              baseColor 0.500000 0.500000 0.500000
+              roughness 1.000000
+              metalness 0
+            }
+            geometry DEF base_link Mesh {
+              url "sami_meshes/base_link.stl"
+            }
+          }
+        ]
+      }
+      Solid {
+        translation -0.142326 -0.053173 -0.034835
+        children [
+          Transform {
+            translation 0.142326 0.053173 0.034835
+            scale 0.001000 0.001000 0.001000
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.500000 0.500000 0.500000
+                  roughness 1.000000
+                  metalness 0
+                }
+                geometry DEF right_hip_servo_1 Mesh {
+                  url "sami_meshes/right_hip_servo_1.stl"
+                }
+              }
+            ]
+          }
+        ]
+        name "right_hip_servo_1"
+      }
+      HingeJoint {
+        jointParameters HingeJointParameters {
+          position 5.235988
+          anchor -0.114126 -0.058157 -0.000035
+        }
+        device [
+          RotationalMotor {
+            name "RightHip"
+            maxVelocity 100.0
+            minPosition 4.18879
+            maxPosition 6.283185
+            maxTorque 100.0
+          }
+          PositionSensor {
+            name "RightHip_sensor"
+          }
+        ]
+        endPoint Solid {
+          translation -0.114126 -0.058157 -0.000035
+          rotation -1.000000 0.000000 0.000000 0
+          children [
+            Transform {
+              translation 0.114126 0.058157 0.000035
+              scale 0.001000 0.001000 0.001000
+              children [
+                Shape {
+                  appearance PBRAppearance {
+                    baseColor 0.500000 0.500000 0.500000
+                    roughness 1.000000
+                    metalness 0
+                  }
+                  geometry DEF right_upper_leg_link_1 Mesh {
+                    url "sami_meshes/right_upper_leg_link_1.stl"
+                  }
+                }
+              ]
+            }
+            Solid {
+              translation -0.011686 -0.144376 0.000004
+              children [
+                Transform {
+                  translation 0.125812 0.202533 0.000031
+                  scale 0.001000 0.001000 0.001000
+                  children [
+                    Shape {
+                      appearance PBRAppearance {
+                        baseColor 0.500000 0.500000 0.500000
+                        roughness 1.000000
+                        metalness 0
+                      }
+                      geometry DEF right_knee_Servo_1 Mesh {
+                        url "sami_meshes/right_knee_Servo_1.stl"
+                      }
+                    }
+                  ]
+                }
+                HingeJoint {
+                  jointParameters HingeJointParameters {
+                    axis -0.999757 -0.022034 -0.000000
+                    anchor -0.015238 -0.037289 0.000000
+                  }
+                  device [
+                    RotationalMotor {
+                      name "RightKnee"
+                      maxVelocity 100.0
+                      minPosition -0.872665
+                      maxPosition 1.570796
+                      maxTorque 100.0
+                    }
+                    PositionSensor {
+                      name "RightKnee_sensor"
+                    }
+                  ]
+                  endPoint Solid {
+                    translation -0.015238 -0.037289 0.000000
+                    children [
+                      Transform {
+                        translation 0.141050 0.239822 0.000031
+                        scale 0.001000 0.001000 0.001000
+                        children [
+                          Shape {
+                            appearance PBRAppearance {
+                              baseColor 0.500000 0.500000 0.500000
+                              roughness 1.000000
+                              metalness 0
+                            }
+                            geometry DEF right_lower_leg_link_1 Mesh {
+                              url "sami_meshes/right_lower_leg_link_1.stl"
+                            }
+                          }
+                        ]
+                      }
+                      Solid {
+                        translation 0.013522 -0.000853 -0.141100
+                        children [
+                          Transform {
+                            translation 0.127528 0.240675 0.141131
+                            scale 0.001000 0.001000 0.001000
+                            children [
+                              Shape {
+                                appearance PBRAppearance {
+                                  baseColor 0.500000 0.500000 0.500000
+                                  roughness 1.000000
+                                  metalness 0
+                                }
+                                geometry DEF right_ankle_servo_1 Mesh {
+                                  url "sami_meshes/right_ankle_servo_1.stl"
+                                }
+                              }
+                            ]
+                          }
+                          HingeJoint {
+                            jointParameters HingeJointParameters {
+                              axis 0.999515 0.022029 0.022034
+                              anchor -0.015233 -0.000335 -0.037289
+                            }
+                            device [
+                              RotationalMotor {
+                                name "RightAnkle"
+                                maxVelocity 100.0
+                                maxPosition 0.872665
+                                maxTorque 100.0
+                              }
+                              PositionSensor {
+                                name "RightAnkle_sensor"
+                              }
+                            ]
+                            endPoint Solid {
+                              translation -0.015233 -0.000335 -0.037289
+                              children [
+                                Transform {
+                                  translation 0.142761 0.241010 0.178420
+                                  scale 0.001000 0.001000 0.001000
+                                  children [
+                                    Shape {
+                                      appearance PBRAppearance {
+                                        baseColor 0.500000 0.500000 0.500000
+                                        roughness 1.000000
+                                        metalness 0
+                                      }
+                                      geometry DEF right_foot_link_1 Mesh {
+                                        url "sami_meshes/right_foot_link_1.stl"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                              name "right_foot_link_1"
+                            }
+                          }
+                        ]
+                        name "right_ankle_servo_1"
+                      }
+                    ]
+                    name "right_lower_leg_link_1"
+                  }
+                }
+              ]
+              name "right_knee_Servo_1"
+            }
+          ]
+          name "right_upper_leg_link_1"
+        }
+      }
+      Solid {
+        translation -0.098076 0.001040 -0.011228
+        children [
+          Transform {
+            translation 0.098076 -0.001040 0.011228
+            scale 0.001000 0.001000 0.001000
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.500000 0.500000 0.500000
+                  roughness 1.000000
+                  metalness 0
+                }
+                geometry DEF spine_link_1 Mesh {
+                  url "sami_meshes/spine_link_1.stl"
+                }
+              }
+            ]
+          }
+          HingeJoint {
+            jointParameters HingeJointParameters {
+              position 5.235988
+              axis -1.000000 0.000000 -0.000000
+              anchor 0.003600 0.000000 0.170000
+            }
+            device [
+              RotationalMotor {
+                name "TorsoBow"
+                maxVelocity 100.0
+                minPosition 4.18879
+                maxPosition 6.283185
+                maxTorque 100.0
+              }
+              PositionSensor {
+                name "TorsoBow_sensor"
+              }
+            ]
+            endPoint Solid {
+              translation 0.003600 0.000000 0.170000
+              rotation 1.000000 0.000000 0.000000 0
+              children [
+                Transform {
+                  translation 0.094476 -0.001040 -0.158772
+                  scale 0.001000 0.001000 0.001000
+                  children [
+                    Shape {
+                      appearance PBRAppearance {
+                        baseColor 0.500000 0.500000 0.500000
+                        roughness 1.000000
+                        metalness 0
+                      }
+                      geometry DEF spine_connector_link_1 Mesh {
+                        url "sami_meshes/spine_connector_link_1.stl"
+                      }
+                    }
+                  ]
+                }
+                HingeJoint {
+                  jointParameters HingeJointParameters {
+                    axis -0.000000 -0.999866 -0.016383
+                    anchor 0.021500 0.012598 0.000206
+                  }
+                  device [
+                    RotationalMotor {
+                      name "TorsoTilt"
+                      maxTorque 10000
+                    }
+                    PositionSensor {
+                      name "TorsoTilt_sensor"
+                    }
+                  ]
+                  endPoint Solid {
+                    translation 0.021500 0.012598 0.000206
+                    children [
+                      Transform {
+                        translation 0.072976 -0.013638 -0.158978
+                        scale 0.001000 0.001000 0.001000
+                        children [
+                          Shape {
+                            appearance PBRAppearance {
+                              baseColor 0.500000 0.500000 0.500000
+                              roughness 1.000000
+                              metalness 0
+                            }
+                            geometry DEF chest_flat_back_link_1 Mesh {
+                              url "sami_meshes/chest_flat_back_link_1.stl"
+                            }
+                          }
+                        ]
+                      }
+                      Solid {
+                        translation -0.071350 -0.006139 0.046136
+                        children [
+                          Transform {
+                            translation 0.144326 -0.007499 -0.205114
+                            scale 0.001000 0.001000 0.001000
+                            children [
+                              Shape {
+                                appearance PBRAppearance {
+                                  baseColor 0.500000 0.500000 0.500000
+                                  roughness 1.000000
+                                  metalness 0
+                                }
+                                geometry DEF right_torso_servo_1 Mesh {
+                                  url "sami_meshes/right_torso_servo_1.stl"
+                                }
+                              }
+                            ]
+                          }
+                          HingeJoint {
+                            jointParameters HingeJointParameters {
+                              position 5.235988
+                              axis -0.998490 0.007873 -0.054370
+                              anchor -0.019240 -0.010397 -0.001220
+                            }
+                            device [
+                              RotationalMotor {
+                                name "RightChest"
+                                maxVelocity 100.0
+                                minPosition 4.18879
+                                maxPosition 6.283185
+                                maxTorque 100.0
+                              }
+                              PositionSensor {
+                                name "RightChest_sensor"
+                              }
+                            ]
+                            endPoint Solid {
+                              translation -0.019240 -0.010397 -0.001220
+                              rotation 0.998490 -0.007873 0.054370 0
+                              children [
+                                Transform {
+                                  translation 0.163566 0.002898 -0.203894
+                                  scale 0.001000 0.001000 0.001000
+                                  children [
+                                    Shape {
+                                      appearance PBRAppearance {
+                                        baseColor 0.500000 0.500000 0.500000
+                                        roughness 1.000000
+                                        metalness 0
+                                      }
+                                      geometry DEF right_shoulder_connector_link_1 Mesh {
+                                        url "sami_meshes/right_shoulder_connector_link_1.stl"
+                                      }
+                                    }
+                                  ]
+                                }
+                                HingeJoint {
+                                  jointParameters HingeJointParameters {
+                                    position 4.712389
+                                    axis -0.006412 -0.999615 -0.027003
+                                    anchor -0.027746 -0.037030 -0.002547
+                                  }
+                                  device [
+                                    RotationalMotor {
+                                      name "RightShoulder"
+                                      maxVelocity 100.0
+                                      minPosition 3.141593
+                                      maxPosition 6.283185
+                                      maxTorque 100.0
+                                    }
+                                    PositionSensor {
+                                      name "RightShoulder_sensor"
+                                    }
+                                  ]
+                                  endPoint Solid {
+                                    translation -0.027746 -0.037030 -0.002547
+                                    rotation 0.006412 0.999615 0.027003 0
+                                    children [
+                                      Transform {
+                                        translation 0.191312 0.039928 -0.201347
+                                        scale 0.001000 0.001000 0.001000
+                                        children [
+                                          Shape {
+                                            appearance PBRAppearance {
+                                              baseColor 0.500000 0.500000 0.500000
+                                              roughness 1.000000
+                                              metalness 0
+                                            }
+                                            geometry DEF right_shoulder_servo_1 Mesh {
+                                              url "sami_meshes/right_shoulder_servo_1.stl"
+                                            }
+                                          }
+                                        ]
+                                      }
+                                      Solid {
+                                        translation -0.005675 0.018796 0.014967
+                                        children [
+                                          Transform {
+                                            translation 0.196987 0.021132 -0.216314
+                                            scale 0.001000 0.001000 0.001000
+                                            children [
+                                              Shape {
+                                                appearance PBRAppearance {
+                                                  baseColor 0.500000 0.500000 0.500000
+                                                  roughness 1.000000
+                                                  metalness 0
+                                                }
+                                                geometry DEF right_shoulder_link_1 Mesh {
+                                                  url "sami_meshes/right_shoulder_link_1.stl"
+                                                }
+                                              }
+                                            ]
+                                          }
+                                          HingeJoint {
+                                            jointParameters HingeJointParameters {
+                                              position 5.235988
+                                              axis -0.054407 -0.004581 0.998508
+                                              anchor 0.007942 0.017020 -0.050689
+                                            }
+                                            device [
+                                              RotationalMotor {
+                                                name "RightBicep"
+                                                maxVelocity 100.0
+                                                minPosition 4.18879
+                                                maxPosition 6.283185
+                                                maxTorque 100.0
+                                              }
+                                              PositionSensor {
+                                                name "RightBicep_sensor"
+                                              }
+                                            ]
+                                            endPoint Solid {
+                                              translation 0.007942 0.017020 -0.050689
+                                              rotation 0.054407 0.004581 -0.998508 0
+                                              children [
+                                                Transform {
+                                                  translation 0.189045 0.004112 -0.165625
+                                                  scale 0.001000 0.001000 0.001000
+                                                  children [
+                                                    Shape {
+                                                      appearance PBRAppearance {
+                                                        baseColor 0.500000 0.500000 0.500000
+                                                        roughness 1.000000
+                                                        metalness 0
+                                                      }
+                                                      geometry DEF right_forearm_servo_1 Mesh {
+                                                        url "sami_meshes/right_forearm_servo_1.stl"
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                                Solid {
+                                                  translation -0.004215 -0.034621 -0.019574
+                                                  children [
+                                                    Transform {
+                                                      translation 0.193260 0.038733 -0.146051
+                                                      scale 0.001000 0.001000 0.001000
+                                                      children [
+                                                        Shape {
+                                                          appearance PBRAppearance {
+                                                            baseColor 0.500000 0.500000 0.500000
+                                                            roughness 1.000000
+                                                            metalness 0
+                                                          }
+                                                          geometry DEF right_upper_arm_link_1 Mesh {
+                                                            url "sami_meshes/right_upper_arm_link_1.stl"
+                                                          }
+                                                        }
+                                                      ]
+                                                    }
+                                                    Solid {
+                                                      translation -0.002780 0.025503 -0.058247
+                                                      children [
+                                                        Transform {
+                                                          translation 0.196040 0.013230 -0.087804
+                                                          scale 0.001000 0.001000 0.001000
+                                                          children [
+                                                            Shape {
+                                                              appearance PBRAppearance {
+                                                                baseColor 0.500000 0.500000 0.500000
+                                                                roughness 1.000000
+                                                                metalness 0
+                                                              }
+                                                              geometry DEF right_elbow_servo_1 Mesh {
+                                                                url "sami_meshes/right_elbow_servo_1.stl"
+                                                              }
+                                                            }
+                                                          ]
+                                                        }
+                                                        HingeJoint {
+                                                          jointParameters HingeJointParameters {
+                                                            axis -0.997045 0.008454 -0.076350
+                                                            anchor -0.013179 0.001107 -0.038050
+                                                          }
+                                                          device [
+                                                            RotationalMotor {
+                                                              name "RightElbow"
+                                                              maxVelocity 100.0
+                                                              minPosition -2.094395
+                                                              maxPosition 1.396263
+                                                              maxTorque 100.0
+                                                            }
+                                                            PositionSensor {
+                                                              name "RightElbow_sensor"
+                                                            }
+                                                          ]
+                                                          endPoint Solid {
+                                                            translation -0.013179 0.001107 -0.038050
+                                                            children [
+                                                              Transform {
+                                                                translation 0.209219 0.012123 -0.049754
+                                                                scale 0.001000 0.001000 0.001000
+                                                                children [
+                                                                  Shape {
+                                                                    appearance PBRAppearance {
+                                                                      baseColor 0.500000 0.500000 0.500000
+                                                                      roughness 1.000000
+                                                                      metalness 0
+                                                                    }
+                                                                    geometry DEF right_forearm_link_1 Mesh {
+                                                                      url "sami_meshes/right_forearm_link_1.stl"
+                                                                    }
+                                                                  }
+                                                                ]
+                                                              }
+                                                              Solid {
+                                                                translation 0.013958 -0.123480 -0.012417
+                                                                children [
+                                                                  Transform {
+                                                                    translation 0.195261 0.135603 -0.037337
+                                                                    scale 0.001000 0.001000 0.001000
+                                                                    children [
+                                                                      Shape {
+                                                                        appearance PBRAppearance {
+                                                                          baseColor 0.500000 0.500000 0.500000
+                                                                          roughness 1.000000
+                                                                          metalness 0
+                                                                        }
+                                                                        geometry DEF right_hand_link_1 Mesh {
+                                                                          url "sami_meshes/right_hand_link_1.stl"
+                                                                        }
+                                                                      }
+                                                                    ]
+                                                                  }
+                                                                ]
+                                                                name "right_hand_link_1"
+                                                              }
+                                                            ]
+                                                            name "right_forearm_link_1"
+                                                          }
+                                                        }
+                                                      ]
+                                                      name "right_elbow_servo_1"
+                                                    }
+                                                  ]
+                                                  name "right_upper_arm_link_1"
+                                                }
+                                              ]
+                                              name "right_forearm_servo_1"
+                                            }
+                                          }
+                                        ]
+                                        name "right_shoulder_link_1"
+                                      }
+                                    ]
+                                    name "right_shoulder_servo_1"
+                                  }
+                                }
+                              ]
+                              name "right_shoulder_connector_link_1"
+                            }
+                          }
+                        ]
+                        name "right_torso_servo_1"
+                      }
+                      Solid {
+                        translation -0.003875 -0.005189 0.070919
+                        children [
+                          Transform {
+                            translation 0.076851 -0.008449 -0.229897
+                            scale 0.001000 0.001000 0.001000
+                            children [
+                              Shape {
+                                appearance PBRAppearance {
+                                  baseColor 0.500000 0.500000 0.500000
+                                  roughness 1.000000
+                                  metalness 0
+                                }
+                                geometry DEF neck_servo_1 Mesh {
+                                  url "sami_meshes/neck_servo_1.stl"
+                                }
+                              }
+                            ]
+                          }
+                          HingeJoint {
+                            jointParameters HingeJointParameters {
+                              position 2.007129
+                              axis -0.054492 -0.009378 0.998470
+                              anchor -0.001050 -0.011029 0.019062
+                            }
+                            device [
+                              RotationalMotor {
+                                name "HeadTurn"
+                                maxVelocity 100.0
+                                minPosition 1.22173
+                                maxPosition 2.792527
+                                maxTorque 100.0
+                              }
+                              PositionSensor {
+                                name "HeadTurn_sensor"
+                              }
+                            ]
+                            endPoint Solid {
+                              translation -0.001050 -0.011029 0.019062
+                              rotation -0.054492 -0.009378 0.998470 0
+                              children [
+                                Transform {
+                                  translation 0.077901 0.002580 -0.248959
+                                  scale 0.001000 0.001000 0.001000
+                                  children [
+                                    Shape {
+                                      appearance PBRAppearance {
+                                        baseColor 0.500000 0.500000 0.500000
+                                        roughness 1.000000
+                                        metalness 0
+                                      }
+                                      geometry DEF neck_link_1 Mesh {
+                                        url "sami_meshes/neck_link_1.stl"
+                                      }
+                                    }
+                                  ]
+                                }
+                                HingeJoint {
+                                  jointParameters HingeJointParameters {
+                                    position 2.312561
+                                    axis 0.998514 -0.000893 0.054486
+                                    anchor 0.021516 -0.016268 0.027562
+                                  }
+                                  device [
+                                    RotationalMotor {
+                                      name "HeadNod"
+                                      maxVelocity 100.0
+                                      minPosition 1.919862
+                                      maxPosition 2.70526
+                                      maxTorque 100.0
+                                    }
+                                    PositionSensor {
+                                      name "HeadNod_sensor"
+                                    }
+                                  ]
+                                  endPoint Solid {
+                                    translation 0.021516 -0.016268 0.027562
+                                    rotation 0.998514 -0.000893 0.054486 0
+                                    children [
+                                      Transform {
+                                        translation 0.056385 0.018848 -0.276521
+                                        scale 0.001000 0.001000 0.001000
+                                        children [
+                                          Shape {
+                                            appearance PBRAppearance {
+                                              baseColor 0.500000 0.500000 0.500000
+                                              roughness 1.000000
+                                              metalness 0
+                                            }
+                                            geometry DEF neck_connector_link_1 Mesh {
+                                              url "sami_meshes/neck_connector_link_1.stl"
+                                            }
+                                          }
+                                        ]
+                                      }
+                                      Solid {
+                                        translation -0.029748 0.000124 -0.012039
+                                        children [
+                                          Transform {
+                                            translation 0.086133 0.018724 -0.264482
+                                            scale 0.001000 0.001000 0.001000
+                                            children [
+                                              Shape {
+                                                appearance PBRAppearance {
+                                                  baseColor 0.500000 0.500000 0.500000
+                                                  roughness 1.000000
+                                                  metalness 0
+                                                }
+                                                geometry DEF head_nod_servo_1 Mesh {
+                                                  url "sami_meshes/head_nod_servo_1.stl"
+                                                }
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                        name "head_nod_servo_1"
+                                      }
+                                      Solid {
+                                        translation -0.022123 0.037729 0.029794
+                                        children [
+                                          Transform {
+                                            translation 0.078508 -0.018881 -0.306315
+                                            scale 0.001000 0.001000 0.001000
+                                            children [
+                                              Shape {
+                                                appearance PBRAppearance {
+                                                  baseColor 0.500000 0.500000 0.500000
+                                                  roughness 1.000000
+                                                  metalness 0
+                                                }
+                                                geometry DEF head_tilt_servo_1 Mesh {
+                                                  url "sami_meshes/head_tilt_servo_1.stl"
+                                                }
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                        name "head_tilt_servo_1"
+                                      }
+                                      HingeJoint {
+                                        jointParameters HingeJointParameters {
+                                          position 2.138028
+                                          axis 0.000380 0.999956 0.009412
+                                          anchor -0.021575 -0.012671 0.018934
+                                        }
+                                        device [
+                                          RotationalMotor {
+                                            name "HeadTilt"
+                                            maxVelocity 100.0
+                                            minPosition 1.745329
+                                            maxPosition 2.530727
+                                            maxTorque 100.0
+                                          }
+                                          PositionSensor {
+                                            name "HeadTilt_sensor"
+                                          }
+                                        ]
+                                        endPoint Solid {
+                                          translation -0.021575 -0.012671 0.018934
+                                          rotation 0.000380 0.999956 0.009412 0
+                                          children [
+                                            Transform {
+                                              translation 0.077960 0.031519 -0.295455
+                                              scale 0.001000 0.001000 0.001000
+                                              children [
+                                                Shape {
+                                                  appearance PBRAppearance {
+                                                    baseColor 0.500000 0.500000 0.500000
+                                                    roughness 1.000000
+                                                    metalness 0
+                                                  }
+                                                  geometry DEF head_connector_link_1 Mesh {
+                                                    url "sami_meshes/head_connector_link_1.stl"
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                            Solid {
+                                              translation -0.003430 0.009009 0.062994
+                                              children [
+                                                Transform {
+                                                  translation 0.081390 0.022510 -0.358449
+                                                  scale 0.001000 0.001000 0.001000
+                                                  children [
+                                                    Shape {
+                                                      appearance PBRAppearance {
+                                                        baseColor 0.500000 0.500000 0.500000
+                                                        roughness 1.000000
+                                                        metalness 0
+                                                      }
+                                                      geometry DEF head_shell_1 Mesh {
+                                                        url "sami_meshes/head_shell_1.stl"
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                              name "head_shell_1"
+                                            }
+                                            Solid {
+                                              translation -0.001077 -0.007289 0.019610
+                                              children [
+                                                Transform {
+                                                  translation 0.079037 0.038808 -0.315065
+                                                  scale 0.001000 0.001000 0.001000
+                                                  children [
+                                                    Shape {
+                                                      appearance PBRAppearance {
+                                                        baseColor 0.500000 0.500000 0.500000
+                                                        roughness 1.000000
+                                                        metalness 0
+                                                      }
+                                                      geometry DEF eye_holder_1 Mesh {
+                                                        url "sami_meshes/eye_holder_1.stl"
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                              ]
+                                              name "eye_holder_1"
+                                            }
+                                          ]
+                                          name "head_connector_link_1"
+                                        }
+                                      }
+                                    ]
+                                    name "neck_connector_link_1"
+                                  }
+                                }
+                              ]
+                              name "neck_link_1"
+                            }
+                          }
+                        ]
+                        name "neck_servo_1"
+                      }
+                      Solid {
+                        translation 0.066173 -0.001960 0.048609
+                        children [
+                          Transform {
+                            translation 0.006803 -0.011678 -0.207587
+                            scale 0.001000 0.001000 0.001000
+                            children [
+                              Shape {
+                                appearance PBRAppearance {
+                                  baseColor 0.500000 0.500000 0.500000
+                                  roughness 1.000000
+                                  metalness 0
+                                }
+                                geometry DEF left_chest_servo_1 Mesh {
+                                  url "sami_meshes/left_chest_servo_1.stl"
+                                }
+                              }
+                            ]
+                          }
+                          HingeJoint {
+                            jointParameters HingeJointParameters {
+                              position 1.832596
+                              axis -0.998272 0.022923 -0.054112
+                              anchor 0.018526 -0.015264 0.005769
+                            }
+                            device [
+                              RotationalMotor {
+                                name "LeftChest"
+                                maxVelocity 100.0
+                                minPosition 0.523599
+                                maxPosition 3.141593
+                                maxTorque 100.0
+                              }
+                              PositionSensor {
+                                name "LeftChest_sensor"
+                              }
+                            ]
+                            endPoint Solid {
+                              translation 0.018526 -0.015264 0.005769
+                              rotation -0.998272 0.022923 -0.054112 0
+                              children [
+                                Transform {
+                                  translation -0.011723 0.003586 -0.213356
+                                  scale 0.001000 0.001000 0.001000
+                                  children [
+                                    Shape {
+                                      appearance PBRAppearance {
+                                        baseColor 0.500000 0.500000 0.500000
+                                        roughness 1.000000
+                                        metalness 0
+                                      }
+                                      geometry DEF left_shoulder_connector_link_1 Mesh {
+                                        url "sami_meshes/left_shoulder_connector_link_1.stl"
+                                      }
+                                    }
+                                  ]
+                                }
+                                HingeJoint {
+                                  jointParameters HingeJointParameters {
+                                    axis -0.021423 -0.999374 -0.028140
+                                    anchor 0.027790 0.012638 0.001822
+                                  }
+                                  device [
+                                    RotationalMotor {
+                                      name "LeftShoulder"
+                                      maxVelocity 100.0
+                                      maxPosition 3.141593
+                                      maxTorque 100.0
+                                    }
+                                    PositionSensor {
+                                      name "LeftShoulder_sensor"
+                                    }
+                                  ]
+                                  endPoint Solid {
+                                    translation 0.027790 0.012638 0.001822
+                                    children [
+                                      Transform {
+                                        translation -0.039513 -0.009052 -0.215178
+                                        scale 0.001000 0.001000 0.001000
+                                        children [
+                                          Shape {
+                                            appearance PBRAppearance {
+                                              baseColor 0.500000 0.500000 0.500000
+                                              roughness 1.000000
+                                              metalness 0
+                                            }
+                                            geometry DEF left_shoulder_link_1 Mesh {
+                                              url "sami_meshes/left_shoulder_link_1.stl"
+                                            }
+                                          }
+                                        ]
+                                      }
+                                      Solid {
+                                        translation 0.003517 -0.031500 0.014411
+                                        children [
+                                          Transform {
+                                            translation -0.043030 0.022448 -0.229589
+                                            scale 0.001000 0.001000 0.001000
+                                            children [
+                                              Shape {
+                                                appearance PBRAppearance {
+                                                  baseColor 0.500000 0.500000 0.500000
+                                                  roughness 1.000000
+                                                  metalness 0
+                                                }
+                                                geometry DEF left_shoulder_servo_1 Mesh {
+                                                  url "sami_meshes/left_shoulder_servo_1.stl"
+                                                }
+                                              }
+                                            ]
+                                          }
+                                        ]
+                                        name "left_shoulder_servo_1"
+                                      }
+                                      HingeJoint {
+                                        jointParameters HingeJointParameters {
+                                          position 1.745329
+                                          axis 0.054723 0.026932 -0.998138
+                                          anchor 0.001645 -0.013192 -0.036417
+                                        }
+                                        device [
+                                          RotationalMotor {
+                                            name "LeftBicep"
+                                            maxVelocity 100.0
+                                            minPosition 0.349066
+                                            maxPosition 3.141593
+                                            maxTorque 100.0
+                                          }
+                                          PositionSensor {
+                                            name "LeftBicep_sensor"
+                                          }
+                                        ]
+                                        endPoint Solid {
+                                          translation 0.001645 -0.013192 -0.036417
+                                          rotation 0.054723 0.026932 -0.998138 0
+                                          children [
+                                            Transform {
+                                              translation -0.041158 0.004140 -0.178761
+                                              scale 0.001000 0.001000 0.001000
+                                              children [
+                                                Shape {
+                                                  appearance PBRAppearance {
+                                                    baseColor 0.500000 0.500000 0.500000
+                                                    roughness 1.000000
+                                                    metalness 0
+                                                  }
+                                                  geometry DEF left_forearm_servo_1 Mesh {
+                                                    url "sami_meshes/left_forearm_servo_1.stl"
+                                                  }
+                                                }
+                                              ]
+                                            }
+                                            Solid {
+                                              translation 0.005295 -0.034327 -0.019828
+                                              children [
+                                                Transform {
+                                                  translation -0.046453 0.038467 -0.158933
+                                                  scale 0.001000 0.001000 0.001000
+                                                  children [
+                                                    Shape {
+                                                      appearance PBRAppearance {
+                                                        baseColor 0.500000 0.500000 0.500000
+                                                        roughness 1.000000
+                                                        metalness 0
+                                                      }
+                                                      geometry DEF left_upper_arm_link_1 Mesh {
+                                                        url "sami_meshes/left_upper_arm_link_1.stl"
+                                                      }
+                                                    }
+                                                  ]
+                                                }
+                                                Solid {
+                                                  translation 0.010083 0.031719 -0.059048
+                                                  children [
+                                                    Transform {
+                                                      translation -0.056536 0.006748 -0.099885
+                                                      scale 0.001000 0.001000 0.001000
+                                                      children [
+                                                        Shape {
+                                                          appearance PBRAppearance {
+                                                            baseColor 0.500000 0.500000 0.500000
+                                                            roughness 1.000000
+                                                            metalness 0
+                                                          }
+                                                          geometry DEF left_elbow_servo_1 Mesh {
+                                                            url "sami_meshes/left_elbow_servo_1.stl"
+                                                          }
+                                                        }
+                                                      ]
+                                                    }
+                                                    HingeJoint {
+                                                      jointParameters HingeJointParameters {
+                                                        position 2.094396
+                                                        axis -0.999245 0.021839 -0.032125
+                                                        anchor 0.017046 -0.003624 -0.034425
+                                                      }
+                                                      device [
+                                                        RotationalMotor {
+                                                          name "LeftElbow"
+                                                          maxVelocity 100.0
+                                                          minPosition 1.047198
+                                                          maxPosition 3.141593
+                                                          maxTorque 100.0
+                                                        }
+                                                        PositionSensor {
+                                                          name "LeftElbow_sensor"
+                                                        }
+                                                      ]
+                                                      endPoint Solid {
+                                                        translation 0.017046 -0.003624 -0.034425
+                                                        rotation -0.999245 0.021839 -0.032125 0
+                                                        children [
+                                                          Transform {
+                                                            translation -0.073582 0.010372 -0.065460
+                                                            scale 0.001000 0.001000 0.001000
+                                                            children [
+                                                              Shape {
+                                                                appearance PBRAppearance {
+                                                                  baseColor 0.500000 0.500000 0.500000
+                                                                  roughness 1.000000
+                                                                  metalness 0
+                                                                }
+                                                                geometry DEF left_forearm_link_1 Mesh {
+                                                                  url "sami_meshes/left_forearm_link_1.stl"
+                                                                }
+                                                              }
+                                                            ]
+                                                          }
+                                                          Solid {
+                                                            translation -0.014975 -0.114276 -0.048093
+                                                            children [
+                                                              Transform {
+                                                                translation -0.058607 0.124648 -0.017367
+                                                                scale 0.001000 0.001000 0.001000
+                                                                children [
+                                                                  Shape {
+                                                                    appearance PBRAppearance {
+                                                                      baseColor 0.500000 0.500000 0.500000
+                                                                      roughness 1.000000
+                                                                      metalness 0
+                                                                    }
+                                                                    geometry DEF left_hand_link_1 Mesh {
+                                                                      url "sami_meshes/left_hand_link_1.stl"
+                                                                    }
+                                                                  }
+                                                                ]
+                                                              }
+                                                            ]
+                                                            name "left_hand_link_1"
+                                                          }
+                                                        ]
+                                                        name "left_forearm_link_1"
+                                                      }
+                                                    }
+                                                  ]
+                                                  name "left_elbow_servo_1"
+                                                }
+                                              ]
+                                              name "left_upper_arm_link_1"
+                                            }
+                                          ]
+                                          name "left_forearm_servo_1"
+                                        }
+                                      }
+                                    ]
+                                    name "left_shoulder_link_1"
+                                  }
+                                }
+                              ]
+                              name "left_shoulder_connector_link_1"
+                            }
+                          }
+                        ]
+                        name "left_chest_servo_1"
+                      }
+                    ]
+                    name "chest_flat_back_link_1"
+                  }
+                }
+                Solid {
+                  translation 0.021500 -0.038225 -0.011028
+                  children [
+                    Transform {
+                      translation 0.072976 0.037185 -0.147744
+                      scale 0.001000 0.001000 0.001000
+                      children [
+                        Shape {
+                          appearance PBRAppearance {
+                            baseColor 0.500000 0.500000 0.500000
+                            roughness 1.000000
+                            metalness 0
+                          }
+                          geometry DEF chest_tilt_servo_1 Mesh {
+                            url "sami_meshes/chest_tilt_servo_1.stl"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                  name "chest_tilt_servo_1"
+                }
+                Solid {
+                  translation 0.031360 0.000170 -0.010399
+                  children [
+                    Transform {
+                      translation 0.063116 -0.001210 -0.148373
+                      scale 0.001000 0.001000 0.001000
+                      children [
+                        Shape {
+                          appearance PBRAppearance {
+                            baseColor 0.500000 0.500000 0.500000
+                            roughness 1.000000
+                            metalness 0
+                          }
+                          geometry DEF chest_bend_servo_1 Mesh {
+                            url "sami_meshes/chest_bend_servo_1.stl"
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                  name "chest_bend_servo_1"
+                }
+              ]
+              name "spine_connector_link_1"
+            }
+          }
+        ]
+        name "spine_link_1"
+      }
+      Solid {
+        translation 0.006774 -0.053173 -0.034835
+        children [
+          Transform {
+            translation -0.006774 0.053173 0.034835
+            scale 0.001000 0.001000 0.001000
+            children [
+              Shape {
+                appearance PBRAppearance {
+                  baseColor 0.500000 0.500000 0.500000
+                  roughness 1.000000
+                  metalness 0
+                }
+                geometry DEF left_hip_servo_1 Mesh {
+                  url "sami_meshes/left_hip_servo_1.stl"
+                }
+              }
+            ]
+          }
+        ]
+        name "left_hip_servo_1"
+      }
+      HingeJoint {
+        jointParameters HingeJointParameters {
+          position 0.925024
+          anchor -0.027526 -0.058157 -0.000035
+        }
+        device [
+          RotationalMotor {
+            name "LeftHip"
+            maxVelocity 100.0
+            minPosition 0.174533
+            maxPosition 1.675516
+            maxTorque 100.0
+          }
+          PositionSensor {
+            name "LeftHip_sensor"
+          }
+        ]
+        endPoint Solid {
+          translation -0.027526 -0.058157 -0.000035
+          rotation 1.000000 0.000000 0.000000 0
+          children [
+            Transform {
+              translation 0.027526 0.058157 0.000035
+              scale 0.001000 0.001000 0.001000
+              children [
+                Shape {
+                  appearance PBRAppearance {
+                    baseColor 0.500000 0.500000 0.500000
+                    roughness 1.000000
+                    metalness 0
+                  }
+                  geometry DEF left_upper_leg_link_1 Mesh {
+                    url "sami_meshes/left_upper_leg_link_1.stl"
+                  }
+                }
+              ]
+            }
+            Solid {
+              translation 0.011686 -0.147398 0.001948
+              children [
+                Transform {
+                  translation 0.015840 0.205555 -0.001913
+                  scale 0.001000 0.001000 0.001000
+                  children [
+                    Shape {
+                      appearance PBRAppearance {
+                        baseColor 0.500000 0.500000 0.500000
+                        roughness 1.000000
+                        metalness 0
+                      }
+                      geometry DEF left_knee_servo_1 Mesh {
+                        url "sami_meshes/left_knee_servo_1.stl"
+                      }
+                    }
+                  ]
+                }
+                HingeJoint {
+                  jointParameters HingeJointParameters {
+                    axis 0.999757 -0.022031 -0.000385
+                    anchor 0.015237 -0.035001 -0.005612
+                  }
+                  device [
+                    RotationalMotor {
+                      name "LeftKnee"
+                      maxVelocity 100.0
+                      maxPosition 1.48353
+                      maxTorque 100.0
+                    }
+                    PositionSensor {
+                      name "LeftKnee_sensor"
+                    }
+                  ]
+                  endPoint Solid {
+                    translation 0.015237 -0.035001 -0.005612
+                    children [
+                      Transform {
+                        translation 0.000603 0.240556 0.003699
+                        scale 0.001000 0.001000 0.001000
+                        children [
+                          Shape {
+                            appearance PBRAppearance {
+                              baseColor 0.500000 0.500000 0.500000
+                              roughness 1.000000
+                              metalness 0
+                            }
+                            geometry DEF left_lower_leg_link_1 Mesh {
+                              url "sami_meshes/left_lower_leg_link_1.stl"
+                            }
+                          }
+                        ]
+                      }
+                      Solid {
+                        translation -0.013895 -0.015288 -0.142654
+                        children [
+                          Transform {
+                            translation 0.014498 0.255844 0.146353
+                            scale 0.001000 0.001000 0.001000
+                            children [
+                              Shape {
+                                appearance PBRAppearance {
+                                  baseColor 0.500000 0.500000 0.500000
+                                  roughness 1.000000
+                                  metalness 0
+                                }
+                                geometry DEF left_ankle_servo_1 Mesh {
+                                  url "sami_meshes/left_ankle_servo_1.stl"
+                                }
+                              }
+                            ]
+                          }
+                          HingeJoint {
+                            jointParameters HingeJointParameters {
+                              position 1.527163
+                              axis -0.999472 0.023562 0.022365
+                              anchor 0.015276 0.002204 -0.035364
+                            }
+                            device [
+                              RotationalMotor {
+                                name "LeftAnkle"
+                                maxVelocity 100.0
+                                minPosition 0.959931
+                                maxPosition 2.094395
+                                maxTorque 100.0
+                              }
+                              PositionSensor {
+                                name "LeftAnkle_sensor"
+                              }
+                            ]
+                            endPoint Solid {
+                              translation 0.015276 0.002204 -0.035364
+                              rotation -0.999472 0.023562 0.022365 0
+                              children [
+                                Transform {
+                                  translation -0.000778 0.253640 0.181717
+                                  scale 0.001000 0.001000 0.001000
+                                  children [
+                                    Shape {
+                                      appearance PBRAppearance {
+                                        baseColor 0.500000 0.500000 0.500000
+                                        roughness 1.000000
+                                        metalness 0
+                                      }
+                                      geometry DEF left_foot_link_1 Mesh {
+                                        url "sami_meshes/left_foot_link_1.stl"
+                                      }
+                                    }
+                                  ]
+                                }
+                              ]
+                              name "left_foot_link_1"
+                            }
+                          }
+                        ]
+                        name "left_ankle_servo_1"
+                      }
+                    ]
+                    name "left_lower_leg_link_1"
+                  }
+                }
+              ]
+              name "left_knee_servo_1"
+            }
+          ]
+          name "left_upper_leg_link_1"
+        }
+      }
+    ]
+    name IS name
+  }
+}

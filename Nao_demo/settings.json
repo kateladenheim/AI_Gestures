@@ -1,0 +1,7 @@
+{
+  "iterations": 2,
+  "model": "gemini-3-flash-preview",
+  "show_thinking": true,
+  "thinking_level": "high",
+  "robot_name": "nao"
+}

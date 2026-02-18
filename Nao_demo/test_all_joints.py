@@ -9,8 +9,20 @@ import time
 from typing import Dict, List
 
 BASE = pathlib.Path(__file__).resolve().parent
-META_PATH = BASE / "nao_joint_meta.json"
-GESTURE_PATH = BASE / "gesture_current.json"
+SETTINGS_PATH = BASE / "settings.json"
+JOINT_INFO_DIR = BASE / "joint_info"
+RUN_INFO_DIR = BASE / "run_info"
+
+_SETTINGS = None
+try:
+    with open(SETTINGS_PATH, "r", encoding="utf-8") as f:
+        _SETTINGS = json.load(f)
+except Exception:
+    _SETTINGS = {}
+    
+ROBOT_NAME = str(_SETTINGS.get("robot_name", "nao")).lower()
+META_PATH = JOINT_INFO_DIR / f"{ROBOT_NAME}_joint_meta.json"
+GESTURE_PATH = RUN_INFO_DIR / "gesture_current.json"
 
 DURATION_PER_POSE = 1.0  # seconds
 DEFAULT_VELOCITY = 180.0  # deg/s
@@ -43,6 +55,7 @@ def build_actions(meta: Dict) -> List[Dict]:
 
 def write_gesture(path: pathlib.Path, actions: List[Dict]):
     payload = {"units": "degrees", "actions": actions}
+    path.parent.mkdir(parents=True, exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2)
     print(f"Wrote gesture to {path}")

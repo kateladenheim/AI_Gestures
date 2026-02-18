@@ -1,0 +1,368 @@
+#VRML_SIM R2025a utf8
+# license: Apache License 2.0
+# license url: http://www.apache.org/licenses/LICENSE-2.0
+# This is a proto file for Webots for the kinova
+# Extracted from: /Users/kevinsabbe/Documents/AI_Gestures/kinova.urdf
+
+PROTO kinova [
+  field  SFVec3f     translation     0 0 0
+  field  SFRotation  rotation        0 0 1 0
+  field  SFString    name            "kinova"  # Is `Robot.name`.
+  field  SFString    controller      "void"    # Is `Robot.controller`.
+  field  MFString    controllerArgs  []        # Is `Robot.controllerArgs`.
+  field  SFString    customData      ""        # Is `Robot.customData`.
+  field  SFBool      supervisor      FALSE     # Is `Robot.supervisor`.
+  field  SFBool      synchronization TRUE      # Is `Robot.synchronization`.
+  field  SFBool      selfCollision   FALSE     # Is `Robot.selfCollision`.
+]
+{
+  Robot {
+    translation IS translation
+    rotation IS rotation
+    controller IS controller
+    controllerArgs IS controllerArgs
+    customData IS customData
+    supervisor IS supervisor
+    synchronization IS synchronization
+    selfCollision IS selfCollision
+    children [
+      Shape {
+        appearance DEF base_link_material PBRAppearance {
+          baseColor 0.752940 0.752940 0.752940
+          roughness 1.000000
+          metalness 0
+        }
+        geometry DEF base_link Mesh {
+          url "kinova_meshes/base_link.STL"
+        }
+      }
+      HingeJoint {
+        jointParameters HingeJointParameters {
+          axis -0.000000 0.000007 -1.000000
+          anchor 0.000000 0.000000 0.156430
+        }
+        device [
+          RotationalMotor {
+            name "joint_1"
+            maxVelocity 1.3963
+            maxTorque 39.0
+          }
+          PositionSensor {
+            name "joint_1_sensor"
+          }
+        ]
+        endPoint Solid {
+          translation 0.000000 0.000000 0.156430
+          rotation 1.000000 -0.000000 -0.000000 3.141600
+          children [
+            Shape {
+              appearance DEF shoulder_link_material PBRAppearance {
+                baseColor 0.752940 0.752940 0.752940
+                roughness 1.000000
+                metalness 0
+              }
+              geometry DEF shoulder_link Mesh {
+                url "kinova_meshes/shoulder_link.STL"
+              }
+            }
+            HingeJoint {
+              jointParameters HingeJointParameters {
+                axis -0.000000 -1.000000 -0.000004
+                anchor 0.000000 0.005375 -0.128380
+              }
+              device [
+                RotationalMotor {
+                  name "joint_2"
+                  maxVelocity 1.3963
+                  minPosition -2.24
+                  maxPosition 2.24
+                  maxTorque 39.0
+                }
+                PositionSensor {
+                  name "joint_2_sensor"
+                }
+              ]
+              endPoint Solid {
+                translation 0.000000 0.005375 -0.128380
+                rotation 1.000000 -0.000000 -0.000000 1.570800
+                children [
+                  Shape {
+                    appearance DEF half_arm_1_link_material PBRAppearance {
+                      baseColor 0.752940 0.752940 0.752940
+                      roughness 1.000000
+                      metalness 0
+                    }
+                    geometry DEF half_arm_1_link Mesh {
+                      url "kinova_meshes/half_arm_1_link.STL"
+                    }
+                  }
+                  HingeJoint {
+                    jointParameters HingeJointParameters {
+                      axis 0.000000 1.000000 -0.000004
+                      anchor 0.000000 -0.210380 -0.006375
+                    }
+                    device [
+                      RotationalMotor {
+                        name "joint_3"
+                        maxVelocity 1.3963
+                        maxTorque 39.0
+                      }
+                      PositionSensor {
+                        name "joint_3_sensor"
+                      }
+                    ]
+                    endPoint Solid {
+                      translation 0.000000 -0.210380 -0.006375
+                      rotation -1.000000 0.000000 -0.000000 1.570800
+                      children [
+                        Shape {
+                          appearance DEF half_arm_2_link_material PBRAppearance {
+                            baseColor 0.752940 0.752940 0.752940
+                            roughness 1.000000
+                            metalness 0
+                          }
+                          geometry DEF half_arm_2_link Mesh {
+                            url "kinova_meshes/half_arm_2_link.STL"
+                          }
+                        }
+                        HingeJoint {
+                          jointParameters HingeJointParameters {
+                            axis -0.000000 -1.000000 -0.000004
+                            anchor 0.000000 0.006375 -0.210380
+                          }
+                          device [
+                            RotationalMotor {
+                              name "joint_4"
+                              maxVelocity 1.3963
+                              minPosition -2.57
+                              maxPosition 2.57
+                              maxTorque 39.0
+                            }
+                            PositionSensor {
+                              name "joint_4_sensor"
+                            }
+                          ]
+                          endPoint Solid {
+                            translation 0.000000 0.006375 -0.210380
+                            rotation 1.000000 -0.000000 -0.000000 1.570800
+                            children [
+                              Shape {
+                                appearance DEF forearm_link_material PBRAppearance {
+                                  baseColor 0.752940 0.752940 0.752940
+                                  roughness 1.000000
+                                  metalness 0
+                                }
+                                geometry DEF forearm_link Mesh {
+                                  url "kinova_meshes/forearm_link.STL"
+                                }
+                              }
+                              HingeJoint {
+                                jointParameters HingeJointParameters {
+                                  axis 0.000000 1.000000 -0.000004
+                                  anchor 0.000000 -0.208430 -0.006375
+                                }
+                                device [
+                                  RotationalMotor {
+                                    name "joint_5"
+                                    maxVelocity 1.2218
+                                    maxTorque 9.0
+                                  }
+                                  PositionSensor {
+                                    name "joint_5_sensor"
+                                  }
+                                ]
+                                endPoint Solid {
+                                  translation 0.000000 -0.208430 -0.006375
+                                  rotation -1.000000 0.000000 0.000000 1.570800
+                                  children [
+                                    Shape {
+                                      appearance DEF spherical_wrist_1_link_material PBRAppearance {
+                                        baseColor 0.752940 0.752940 0.752940
+                                        roughness 1.000000
+                                        metalness 0
+                                      }
+                                      geometry DEF spherical_wrist_1_link Mesh {
+                                        url "kinova_meshes/spherical_wrist_1_link.STL"
+                                      }
+                                    }
+                                    HingeJoint {
+                                      jointParameters HingeJointParameters {
+                                        axis -0.000000 -1.000000 -0.000004
+                                        anchor 0.000000 0.000175 -0.105930
+                                      }
+                                      device [
+                                        RotationalMotor {
+                                          name "joint_6"
+                                          maxVelocity 1.2218
+                                          minPosition -2.09
+                                          maxPosition 2.09
+                                          maxTorque 9.0
+                                        }
+                                        PositionSensor {
+                                          name "joint_6_sensor"
+                                        }
+                                      ]
+                                      endPoint Solid {
+                                        translation 0.000000 0.000175 -0.105930
+                                        rotation 1.000000 -0.000000 -0.000000 1.570800
+                                        children [
+                                          Shape {
+                                            appearance DEF spherical_wrist_2_link_material PBRAppearance {
+                                              baseColor 0.752940 0.752940 0.752940
+                                              roughness 1.000000
+                                              metalness 0
+                                            }
+                                            geometry DEF spherical_wrist_2_link Mesh {
+                                              url "kinova_meshes/spherical_wrist_2_link.STL"
+                                            }
+                                          }
+                                          HingeJoint {
+                                            jointParameters HingeJointParameters {
+                                              axis -0.000000 1.000000 -0.000004
+                                              anchor 0.000000 -0.105930 -0.000175
+                                            }
+                                            device [
+                                              RotationalMotor {
+                                                name "joint_7"
+                                                maxVelocity 1.2218
+                                                maxTorque 9.0
+                                              }
+                                              PositionSensor {
+                                                name "joint_7_sensor"
+                                              }
+                                            ]
+                                            endPoint Solid {
+                                              translation 0.000000 -0.105930 -0.000175
+                                              rotation -1.000000 -0.000000 0.000000 1.570800
+                                              children [
+                                                Shape {
+                                                  appearance DEF bracelet_link_material PBRAppearance {
+                                                    baseColor 0.752940 0.752940 0.752940
+                                                    roughness 1.000000
+                                                    metalness 0
+                                                  }
+                                                  geometry DEF bracelet_with_vision_link Mesh {
+                                                    url "kinova_meshes/bracelet_with_vision_link.STL"
+                                                  }
+                                                }
+                                                Solid {
+                                                  translation 0.000000 0.000000 -0.061525
+                                                  rotation 1.000000 0.000000 -0.000000 3.141593
+                                                  name "end_effector_link"
+                                                  physics Physics {
+                                                    density -1
+                                                    mass 0.000000
+                                                  }
+                                                }
+                                              ]
+                                              name "bracelet_link"
+                                              boundingObject USE bracelet_with_vision_link
+                                              physics Physics {
+                                                density -1
+                                                mass 0.500600
+                                                centerOfMass [ -0.000281 -0.011402 -0.029798 ]
+                                                inertiaMatrix [
+                                                  5.870000e-04 3.690000e-04 6.090000e-04
+                                                  3.000000e-06 3.000000e-06 1.180000e-04
+                                                ]
+                                              }
+                                            }
+                                          }
+                                        ]
+                                        name "spherical_wrist_2_link"
+                                        boundingObject USE spherical_wrist_2_link
+                                        physics Physics {
+                                          density -1
+                                          mass 0.678100
+                                          centerOfMass [ 0.000001 -0.045483 -0.009650 ]
+                                          inertiaMatrix [
+                                            1.641000e-03 4.100000e-04 1.641000e-03
+                                            0.000000e+00 0.000000e+00 -2.780000e-04
+                                          ]
+                                        }
+                                      }
+                                    }
+                                  ]
+                                  name "spherical_wrist_1_link"
+                                  boundingObject USE spherical_wrist_1_link
+                                  physics Physics {
+                                    density -1
+                                    mass 0.678100
+                                    centerOfMass [ 0.000001 -0.009432 -0.063883 ]
+                                    inertiaMatrix [
+                                      1.596000e-03 1.607000e-03 3.990000e-04
+                                      0.000000e+00 0.000000e+00 2.560000e-04
+                                    ]
+                                  }
+                                }
+                              }
+                            ]
+                            name "forearm_link"
+                            boundingObject USE forearm_link
+                            physics Physics {
+                              density -1
+                              mass 0.930200
+                              centerOfMass [ -0.000018 -0.075478 -0.015006 ]
+                              inertiaMatrix [
+                                8.147000e-03 6.310000e-04 8.316000e-03
+                                -1.000000e-06 0.000000e+00 -5.000000e-04
+                              ]
+                            }
+                          }
+                        }
+                      ]
+                      name "half_arm_2_link"
+                      boundingObject USE half_arm_2_link
+                      physics Physics {
+                        density -1
+                        mass 1.163600
+                        centerOfMass [ -0.000044 -0.006641 -0.117892 ]
+                        inertiaMatrix [
+                          1.093200e-02 1.112700e-02 1.043000e-03
+                          0.000000e+00 -7.000000e-06 6.060000e-04
+                        ]
+                      }
+                    }
+                  }
+                ]
+                name "half_arm_1_link"
+                boundingObject USE half_arm_1_link
+                physics Physics {
+                  density -1
+                  mass 1.163600
+                  centerOfMass [ -0.000044 -0.099580 -0.013278 ]
+                  inertiaMatrix [
+                    1.108800e-02 1.072000e-03 1.125500e-02
+                    5.000000e-06 0.000000e+00 -6.910000e-04
+                  ]
+                }
+              }
+            }
+          ]
+          name "shoulder_link"
+          boundingObject USE shoulder_link
+          physics Physics {
+            density -1
+            mass 1.377300
+            centerOfMass [ -0.000023 -0.010364 -0.073360 ]
+            inertiaMatrix [
+              4.570000e-03 4.831000e-03 1.409000e-03
+              1.000000e-06 2.000000e-06 4.480000e-04
+            ]
+          }
+        }
+      }
+    ]
+    name IS name
+    boundingObject USE base_link
+    physics Physics {
+      density -1
+      mass 1.697000
+      centerOfMass [ -0.000648 -0.000166 0.084487 ]
+      inertiaMatrix [
+        4.622000e-03 4.495000e-03 2.079000e-03
+        9.000000e-06 6.000000e-05 9.000000e-06
+      ]
+    }
+  }
+}

@@ -1,17 +1,27 @@
 #!/Users/kevinsabbe/Documents/AI_Gestures/.venv/bin/python
 import os, json, math
-import time
-import numpy as np
 from controller import Robot
 
 DEG2RAD = math.pi / 180.0
 SCRIPT_DIR = os.path.dirname(__file__)
 PROJECT_ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, os.pardir, os.pardir))
-GESTURE_FILE = os.path.join(PROJECT_ROOT, "gesture_current.json")
-META_PATH = os.path.join(PROJECT_ROOT, "nao_joint_meta.json")
+SETTINGS_PATH = os.path.join(PROJECT_ROOT, "settings.json")
+JOINT_INFO_DIR = os.path.join(PROJECT_ROOT, "joint_info")
+RUN_INFO_DIR = os.path.join(PROJECT_ROOT, "run_info")
+
+_SETTINGS = None
+try:
+    with open(SETTINGS_PATH, "r", encoding="utf-8") as f:
+        _SETTINGS = json.load(f)
+except Exception:
+    _SETTINGS = {}
+
+ROBOT_NAME = str(_SETTINGS.get("robot_name", "nao")).lower()
+GESTURE_FILE = os.path.join(RUN_INFO_DIR, "gesture_current.json")
+META_PATH = os.path.join(JOINT_INFO_DIR, f"{ROBOT_NAME}_joint_meta.json")
 EPS = 1e-3
 
-class Nao(Robot):
+class Robot_Controller(Robot):
     def __init__(self):
         super().__init__()
         self.timeStep = int(self.getBasicTimeStep()) if hasattr(self, "getBasicTimeStep") else 32
@@ -25,14 +35,6 @@ class Nao(Robot):
         self._idx = 0
         self._active = False
         self._last_mtime = None
-        # Skeleton capture state
-        self._skel_frames = []
-        self._skel_started_at = None
-        self._sim_out_dir = os.path.join(PROJECT_ROOT, "similarity", "outputs")
-        try:
-            os.makedirs(self._sim_out_dir, exist_ok=True)
-        except Exception:
-            pass
 
     # ---- devices
     def _collect_motors(self):
@@ -56,10 +58,15 @@ class Nao(Robot):
                 pass
 
     # ---- optional limits (for clamping)
+    def _ensure_joint_meta_file(self) -> bool:
+        if os.path.exists(META_PATH):
+            return True
+        return self._export_joint_meta(META_PATH)
+
     def _read_joint_meta(self):
-        meta_path = os.path.join(SCRIPT_DIR, "nao_joint_meta.json")
-        if not os.path.exists(meta_path):
+        if not self._ensure_joint_meta_file():
             return {}
+        meta_path = META_PATH
         with open(meta_path, "r", encoding="utf-8") as f:
             meta = json.load(f)
         lims = {}
@@ -70,6 +77,101 @@ class Nao(Robot):
             except Exception:
                 pass
         return lims
+
+    def _ensure_sensors_enabled(self, motors):
+        for m in motors:
+            try:
+                ps = m.getPositionSensor()
+                if ps is not None:
+                    ps.enable(self.timeStep)
+            except Exception:
+                pass
+
+    def _snapshot_positions(self, motors):
+        # Make sure we’ve stepped a few times so sensors have values.
+        try:
+            if self.getTime() == 0.0:
+                for _ in range(3):
+                    self.step(self.timeStep)
+        except Exception:
+            pass
+        snapshot = {}
+        for m in motors:
+            try:
+                name = m.getName()
+            except Exception:
+                name = None
+            if not name:
+                continue
+            val = None
+            try:
+                ps = m.getPositionSensor()
+                if ps is not None:
+                    val = ps.getValue()
+            except Exception:
+                pass
+            if val is None:
+                try:
+                    val = m.getTargetPosition()
+                except Exception:
+                    val = 0.0
+            snapshot[name] = float(val)
+        return snapshot
+
+    def _export_joint_meta(self, path, *, degrees=True, pretty=True) -> bool:
+        """Collect motor names with min/max/current home and write JSON."""
+        motors = getattr(self, "_cached_motors", None)
+        if motors is None:
+            motors = self._collect_motors()
+            self._cached_motors = motors
+        if not motors:
+            print("[WARN] No motors found; cannot create joint meta.")
+            return False
+
+        self._ensure_sensors_enabled(motors)
+        home = self._snapshot_positions(motors)
+
+        def r2d(x): return x * 180.0 / math.pi
+
+        meta = {"units": "degrees" if degrees else "radians", "joints": {}}
+        for m in motors:
+            try:
+                name = m.getName()
+            except Exception:
+                continue
+            try:
+                mn = m.getMinPosition()
+            except Exception:
+                mn = None
+            try:
+                mx = m.getMaxPosition()
+            except Exception:
+                mx = None
+            h = home.get(name, 0.0)
+
+            if degrees:
+                mn_out = None if mn is None else round(r2d(float(mn)), 2)
+                mx_out = None if mx is None else round(r2d(float(mx)), 2)
+                h_out = round(r2d(float(h)), 2)
+            else:
+                mn_out = None if mn is None else round(float(mn), 2)
+                mx_out = None if mx is None else round(float(mx), 2)
+                h_out = round(float(h), 2)
+
+            meta["joints"][name] = {
+                "min": mn_out,
+                "max": mx_out,
+                "home": h_out,
+            }
+
+        try:
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(meta, f, indent=2 if pretty else None)
+            print(f"[INFO] Wrote joint meta -> {path}")
+            return True
+        except Exception as ex:
+            print(f"[WARN] Could not write joint meta to {path}: {ex}")
+            return False
 
     def _clamp_deg(self, name, pos_deg):
         if name not in self._limits_deg:
@@ -125,129 +227,6 @@ class Nao(Robot):
         except Exception as e:
             print(f"[WARN] setPosition failed for {name}: {e}")
 
-    # ---- simple FK for BODY13
-    @staticmethod
-    def _rx(a):
-        ca, sa = math.cos(a), math.sin(a)
-        return np.array([[1,0,0],[0,ca,-sa],[0,sa,ca]], dtype=float)
-    @staticmethod
-    def _ry(a):
-        ca, sa = math.cos(a), math.sin(a)
-        return np.array([[ca,0,sa],[0,1,0],[-sa,0,ca]], dtype=float)
-    @staticmethod
-    def _rz(a):
-        ca, sa = math.cos(a), math.sin(a)
-        return np.array([[ca,-sa,0],[sa,ca,0],[0,0,1]], dtype=float)
-
-    def _read_joint_rad(self, name, default=0.0):
-        m = self._name_to_motor.get(name)
-        try:
-            if not m: return default
-            ps = m.getPositionSensor()
-            if not ps: return default
-            v = ps.getValue()
-            if v is None: return default
-            return float(v)
-        except Exception:
-            return default
-
-    def _capture_skeleton_frame(self):
-        # Nominal anthropometric constants for NAO (meters)
-        SHOULDER_WIDTH = 0.18
-        SHOULDER_H = 0.22
-        UPPER_ARM = 0.105
-        FOREARM = 0.056
-        HIP_WIDTH = 0.10
-        HIP_H = 0.10
-        THIGH = 0.10
-        SHANK = 0.103
-        HEAD_H = SHOULDER_H + 0.10
-        # Base frame: X left(+), Y up(+), Z forward(+)
-
-        # Read joints (radians)
-        r_sp = self._read_joint_rad('RShoulderPitch')
-        r_sr = self._read_joint_rad('RShoulderRoll')
-        r_er = self._read_joint_rad('RElbowRoll')
-        r_wy = self._read_joint_rad('RWristYaw')
-        l_sp = self._read_joint_rad('LShoulderPitch')
-        l_sr = self._read_joint_rad('LShoulderRoll')
-        l_er = self._read_joint_rad('LElbowRoll')
-        l_wy = self._read_joint_rad('LWristYaw')
-
-        r_hp = self._read_joint_rad('RHipPitch')
-        r_kp = self._read_joint_rad('RKneePitch')
-        r_ar = self._read_joint_rad('RAnkleRoll')
-        r_ap = self._read_joint_rad('RAnklePitch')
-        l_hp = self._read_joint_rad('LHipPitch')
-        l_kp = self._read_joint_rad('LKneePitch')
-        l_ar = self._read_joint_rad('LAnkleRoll')
-        l_ap = self._read_joint_rad('LAnklePitch')
-
-        # Head
-        head = np.array([0.0, HEAD_H, 0.0], dtype=float)
-
-        # Right arm
-        r_sh_pos = np.array([+SHOULDER_WIDTH/2.0, SHOULDER_H, 0.0], dtype=float)
-        R_sh = self._ry(r_sp) @ self._rx(r_sr)
-        r_elbow = r_sh_pos + R_sh @ np.array([0.0, -UPPER_ARM, 0.0])
-        R_fa = R_sh @ self._rz(r_er)
-        r_wrist = r_elbow + R_fa @ np.array([0.0, -FOREARM, 0.0])
-
-        # Left arm
-        l_sh_pos = np.array([-SHOULDER_WIDTH/2.0, SHOULDER_H, 0.0], dtype=float)
-        L_sh = self._ry(l_sp) @ self._rx(l_sr)
-        l_elbow = l_sh_pos + L_sh @ np.array([0.0, -UPPER_ARM, 0.0])
-        L_fa = L_sh @ self._rz(l_er)
-        l_wrist = l_elbow + L_fa @ np.array([0.0, -FOREARM, 0.0])
-
-        # Right leg (sagittal approximation)
-        r_hip = np.array([+HIP_WIDTH/2.0, HIP_H, 0.0], dtype=float)
-        R_th = self._ry(r_hp)
-        r_knee = r_hip + R_th @ np.array([0.0, -THIGH, 0.0])
-        R_shk = self._ry(r_hp + r_kp)
-        r_ankle = r_knee + R_shk @ np.array([0.0, -SHANK, 0.0])
-
-        # Left leg
-        l_hip = np.array([-HIP_WIDTH/2.0, HIP_H, 0.0], dtype=float)
-        L_th = self._ry(l_hp)
-        l_knee = l_hip + L_th @ np.array([0.0, -THIGH, 0.0])
-        L_shk = self._ry(l_hp + l_kp)
-        l_ankle = l_knee + L_shk @ np.array([0.0, -SHANK, 0.0])
-
-        body13 = [
-            head,
-            r_sh_pos, r_elbow, r_wrist,
-            l_sh_pos, l_elbow, l_wrist,
-            r_hip, r_knee, r_ankle,
-            l_hip, l_knee, l_ankle,
-        ]
-        self._skel_frames.append(np.stack(body13).astype(np.float32))
-
-    def _maybe_flush_skeleton(self):
-        if not self._skel_frames:
-            return
-        ts = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
-        arr = np.stack(self._skel_frames).astype(np.float32)
-        out = os.path.join(self._sim_out_dir, f"robot_skeleton_{ts}.npz")
-        try:
-            np.savez_compressed(
-                out,
-                positions=arr,
-                joints=np.array([
-                    'head',
-                    'r_shoulder','r_elbow','r_wrist',
-                    'l_shoulder','l_elbow','l_wrist',
-                    'r_hip','r_knee','r_ankle',
-                    'l_hip','l_knee','l_ankle',
-                ]),
-                world_coords=False,
-                sim_hz=(1000.0 / float(self.timeStep) if self.timeStep > 0 else 0.0),
-            )
-            print(f"[INFO] Saved robot skeleton ({arr.shape[0]} frames) -> {out}")
-        except Exception as e:
-            print(f"[WARN] Failed to save robot skeleton: {e}")
-        self._skel_frames = []
-        self._skel_started_at = None
 
     # ---- main loop
     def run(self):
@@ -279,15 +258,11 @@ class Nao(Robot):
                 last_t = self._timeline[-1][0]
                 if elapsed > (last_t + 2.0):   # 2s tail
                     self._active = False
-                    self._maybe_flush_skeleton()
                     continue
 
-            # Capture one skeleton frame per step while active
-            self._capture_skeleton_frame()
-
 def main():
-    nao = Nao()
-    nao.run()
+    robot_controller = Robot_Controller()
+    robot_controller.run()
 
 if __name__ == "__main__":
     main()

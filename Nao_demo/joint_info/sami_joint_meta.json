@@ -1,0 +1,100 @@
+{
+  "units": "degrees",
+  "joints": {
+    "RightHip": {
+      "min": 240.0,
+      "max": 360.0,
+      "home": 300.0
+    },
+    "RightKnee": {
+      "min": -50.0,
+      "max": 90.0,
+      "home": 0.0
+    },
+    "RightAnkle": {
+      "min": 0.0,
+      "max": 50.0,
+      "home": 0.0
+    },
+    "TorsoBow": {
+      "min": 240.0,
+      "max": 360.0,
+      "home": 300.0
+    },
+    "TorsoTilt": {
+      "min": 0.0,
+      "max": 0.0,
+      "home": 0.0
+    },
+    "RightChest": {
+      "min": 240.0,
+      "max": 360.0,
+      "home": 300.0
+    },
+    "RightShoulder": {
+      "min": 180.0,
+      "max": 360.0,
+      "home": 270.0
+    },
+    "RightBicep": {
+      "min": 240.0,
+      "max": 360.0,
+      "home": 300.0
+    },
+    "RightElbow": {
+      "min": -120.0,
+      "max": 80.0,
+      "home": 0.0
+    },
+    "HeadTurn": {
+      "min": 70.0,
+      "max": 160.0,
+      "home": 115.0
+    },
+    "HeadNod": {
+      "min": 110.0,
+      "max": 155.0,
+      "home": 132.5
+    },
+    "HeadTilt": {
+      "min": 100.0,
+      "max": 145.0,
+      "home": 122.5
+    },
+    "LeftChest": {
+      "min": 30.0,
+      "max": 180.0,
+      "home": 105.0
+    },
+    "LeftShoulder": {
+      "min": 0.0,
+      "max": 180.0,
+      "home": 0.0
+    },
+    "LeftBicep": {
+      "min": 20.0,
+      "max": 180.0,
+      "home": 100.0
+    },
+    "LeftElbow": {
+      "min": 60.0,
+      "max": 180.0,
+      "home": 120.0
+    },
+    "LeftHip": {
+      "min": 10.0,
+      "max": 96.0,
+      "home": 53.0
+    },
+    "LeftKnee": {
+      "min": 0.0,
+      "max": 85.0,
+      "home": 0.0
+    },
+    "LeftAnkle": {
+      "min": 55.0,
+      "max": 120.0,
+      "home": 87.5
+    }
+  }
+}
