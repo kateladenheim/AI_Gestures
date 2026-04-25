@@ -6,5 +6,8 @@ videos/
 *.pyc
 *.motion
 *.npz
+Nao_Motions/
 SAMI_demo/
 Kinova_demo/
+ArmPi/
+ArmPi_demo/
