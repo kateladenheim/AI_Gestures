@@ -2,358 +2,232 @@
   "units": "degrees",
   "actions": [
     {
-      "t": 0,
-      "joint": "HeadPitch",
-      "velocity": 20,
-      "position": -10
-    },
-    {
-      "t": 0,
-      "joint": "HeadYaw",
-      "velocity": 20,
-      "position": 0
-    },
-    {
-      "t": 0,
-      "joint": "LShoulderPitch",
-      "velocity": 50,
+      "t": 1.5,
+      "joint": "LAnkleRoll",
+      "velocity": 25,
       "position": -15
     },
     {
-      "t": 0,
+      "t": 1.5,
+      "joint": "LHipRoll",
+      "velocity": 25,
+      "position": 15
+    },
+    {
+      "t": 1.5,
+      "joint": "RHipRoll",
+      "velocity": 25,
+      "position": -20
+    },
+    {
+      "t": 1.5,
+      "joint": "RAnkleRoll",
+      "velocity": 25,
+      "position": -10
+    },
+    {
+      "t": 1.5,
+      "joint": "LKneePitch",
+      "velocity": 25,
+      "position": 15
+    },
+    {
+      "t": 1.5,
+      "joint": "RKneePitch",
+      "velocity": 25,
+      "position": 15
+    },
+    {
+      "t": 1.5,
+      "joint": "LAnklePitch",
+      "velocity": 25,
+      "position": -10
+    },
+    {
+      "t": 1.5,
+      "joint": "RAnklePitch",
+      "velocity": 25,
+      "position": -10
+    },
+    {
+      "t": 1.5,
       "joint": "LShoulderRoll",
-      "velocity": 50,
-      "position": 25
+      "velocity": 45,
+      "position": -10
     },
     {
-      "t": 0,
-      "joint": "LElbowYaw",
-      "velocity": 50,
-      "position": -90
+      "t": 1.5,
+      "joint": "RShoulderRoll",
+      "velocity": 45,
+      "position": -60
     },
     {
-      "t": 0,
-      "joint": "LElbowRoll",
-      "velocity": 50,
-      "position": -85
+      "t": 1.5,
+      "joint": "HeadYaw",
+      "velocity": 25,
+      "position": 20
     },
     {
-      "t": 0,
-      "joint": "LWristYaw",
-      "velocity": 50,
+      "t": 3.0,
+      "joint": "RAnkleRoll",
+      "velocity": 25,
+      "position": 15
+    },
+    {
+      "t": 3.0,
+      "joint": "RHipRoll",
+      "velocity": 25,
+      "position": -15
+    },
+    {
+      "t": 3.0,
+      "joint": "LAnkleRoll",
+      "velocity": 25,
       "position": 0
     },
     {
-      "t": 0,
-      "joint": "RShoulderPitch",
-      "velocity": 50,
-      "position": 87
+      "t": 3.0,
+      "joint": "LHipRoll",
+      "velocity": 25,
+      "position": -10
     },
     {
-      "t": 0,
-      "joint": "RShoulderRoll",
-      "velocity": 50,
+      "t": 3.0,
+      "joint": "LHipPitch",
+      "velocity": 25,
       "position": -5
     },
     {
-      "t": 0,
-      "joint": "RElbowYaw",
-      "velocity": 50,
-      "position": 67
-    },
-    {
-      "t": 0,
-      "joint": "RElbowRoll",
-      "velocity": 50,
-      "position": 23
-    },
-    {
-      "t": 0,
-      "joint": "LPhalanx1",
-      "velocity": 50,
-      "position": 45
-    },
-    {
-      "t": 0,
-      "joint": "LPhalanx2",
-      "velocity": 50,
-      "position": 45
-    },
-    {
-      "t": 0,
-      "joint": "LPhalanx3",
-      "velocity": 50,
-      "position": 45
-    },
-    {
-      "t": 0,
-      "joint": "LPhalanx4",
-      "velocity": 50,
-      "position": 45
-    },
-    {
-      "t": 0,
-      "joint": "LPhalanx5",
-      "velocity": 50,
-      "position": 45
-    },
-    {
-      "t": 0,
-      "joint": "LPhalanx6",
-      "velocity": 50,
-      "position": 45
-    },
-    {
-      "t": 0,
-      "joint": "LPhalanx7",
-      "velocity": 50,
-      "position": 45
-    },
-    {
-      "t": 0,
-      "joint": "LPhalanx8",
-      "velocity": 50,
-      "position": 45
-    },
-    {
-      "t": 0.5,
+      "t": 3.0,
       "joint": "LShoulderRoll",
-      "velocity": 80,
-      "position": 55
-    },
-    {
-      "t": 0.5,
-      "joint": "LElbowYaw",
-      "velocity": 120,
-      "position": -25
-    },
-    {
-      "t": 1.0,
-      "joint": "LShoulderRoll",
-      "velocity": 80,
-      "position": 25
-    },
-    {
-      "t": 1.0,
-      "joint": "LElbowYaw",
-      "velocity": 120,
-      "position": -90
-    },
-    {
-      "t": 1.5,
-      "joint": "LShoulderRoll",
-      "velocity": 80,
-      "position": 55
-    },
-    {
-      "t": 1.5,
-      "joint": "LElbowYaw",
-      "velocity": 120,
-      "position": -25
-    },
-    {
-      "t": 2.0,
-      "joint": "LShoulderRoll",
-      "velocity": 80,
-      "position": 25
-    },
-    {
-      "t": 2.0,
-      "joint": "LElbowYaw",
-      "velocity": 120,
-      "position": -90
-    },
-    {
-      "t": 2.5,
-      "joint": "LShoulderRoll",
-      "velocity": 80,
-      "position": 55
-    },
-    {
-      "t": 2.5,
-      "joint": "LElbowYaw",
-      "velocity": 120,
-      "position": -25
+      "velocity": 45,
+      "position": 60
     },
     {
       "t": 3.0,
-      "joint": "LShoulderRoll",
-      "velocity": 80,
-      "position": 25
+      "joint": "RShoulderRoll",
+      "velocity": 45,
+      "position": 10
     },
     {
       "t": 3.0,
-      "joint": "LElbowYaw",
-      "velocity": 120,
-      "position": -90
+      "joint": "HeadYaw",
+      "velocity": 25,
+      "position": -10
     },
     {
-      "t": 3.5,
-      "joint": "LShoulderRoll",
-      "velocity": 80,
-      "position": 55
+      "t": 4.5,
+      "joint": "LAnkleRoll",
+      "velocity": 25,
+      "position": -15
     },
     {
-      "t": 3.5,
-      "joint": "LElbowYaw",
-      "velocity": 120,
-      "position": -25
+      "t": 4.5,
+      "joint": "LHipRoll",
+      "velocity": 25,
+      "position": 15
     },
     {
-      "t": 4.0,
-      "joint": "LShoulderRoll",
-      "velocity": 80,
-      "position": 25
+      "t": 4.5,
+      "joint": "RHipRoll",
+      "velocity": 25,
+      "position": -20
     },
     {
-      "t": 4.0,
-      "joint": "LElbowYaw",
-      "velocity": 120,
-      "position": -90
+      "t": 4.5,
+      "joint": "RAnkleRoll",
+      "velocity": 25,
+      "position": -10
+    },
+    {
+      "t": 4.5,
+      "joint": "LHipPitch",
+      "velocity": 25,
+      "position": 13
     },
     {
       "t": 4.5,
       "joint": "LShoulderRoll",
-      "velocity": 80,
-      "position": 55
+      "velocity": 45,
+      "position": -10
     },
     {
       "t": 4.5,
-      "joint": "LElbowYaw",
-      "velocity": 120,
-      "position": -25
+      "joint": "RShoulderRoll",
+      "velocity": 45,
+      "position": -60
     },
     {
-      "t": 5.0,
-      "joint": "LShoulderRoll",
-      "velocity": 80,
-      "position": 25
+      "t": 4.5,
+      "joint": "HeadYaw",
+      "velocity": 25,
+      "position": 20
     },
     {
-      "t": 5.0,
-      "joint": "LElbowYaw",
-      "velocity": 120,
-      "position": -90
+      "t": 6.0,
+      "joint": "LAnkleRoll",
+      "velocity": 25,
+      "position": 1
     },
     {
-      "t": 5.5,
-      "joint": "LShoulderRoll",
-      "velocity": 80,
-      "position": 55
+      "t": 6.0,
+      "joint": "LHipRoll",
+      "velocity": 25,
+      "position": 2
     },
     {
-      "t": 5.5,
-      "joint": "LElbowYaw",
-      "velocity": 120,
-      "position": -25
+      "t": 6.0,
+      "joint": "RHipRoll",
+      "velocity": 25,
+      "position": -1
+    },
+    {
+      "t": 6.0,
+      "joint": "RAnkleRoll",
+      "velocity": 25,
+      "position": -3
+    },
+    {
+      "t": 6.0,
+      "joint": "LKneePitch",
+      "velocity": 25,
+      "position": -5
+    },
+    {
+      "t": 6.0,
+      "joint": "RKneePitch",
+      "velocity": 25,
+      "position": -5
+    },
+    {
+      "t": 6.0,
+      "joint": "LAnklePitch",
+      "velocity": 25,
+      "position": 1
+    },
+    {
+      "t": 6.0,
+      "joint": "RAnklePitch",
+      "velocity": 25,
+      "position": 2
     },
     {
       "t": 6.0,
       "joint": "LShoulderRoll",
-      "velocity": 80,
-      "position": 25
+      "velocity": 45,
+      "position": 6
     },
     {
       "t": 6.0,
-      "joint": "LElbowYaw",
-      "velocity": 120,
-      "position": -90
+      "joint": "RShoulderRoll",
+      "velocity": 45,
+      "position": -5
     },
     {
-      "t": 6.5,
-      "joint": "LShoulderRoll",
-      "velocity": 80,
-      "position": 55
-    },
-    {
-      "t": 6.5,
-      "joint": "LElbowYaw",
-      "velocity": 120,
-      "position": -25
-    },
-    {
-      "t": 7.0,
-      "joint": "LShoulderRoll",
-      "velocity": 80,
-      "position": 25
-    },
-    {
-      "t": 7.0,
-      "joint": "LElbowYaw",
-      "velocity": 120,
-      "position": -90
-    },
-    {
-      "t": 7.5,
-      "joint": "LShoulderRoll",
-      "velocity": 80,
-      "position": 55
-    },
-    {
-      "t": 7.5,
-      "joint": "LElbowYaw",
-      "velocity": 120,
-      "position": -25
-    },
-    {
-      "t": 8.0,
-      "joint": "LShoulderRoll",
-      "velocity": 80,
-      "position": 25
-    },
-    {
-      "t": 8.0,
-      "joint": "LElbowYaw",
-      "velocity": 120,
-      "position": -90
-    },
-    {
-      "t": 8.5,
-      "joint": "LShoulderRoll",
-      "velocity": 80,
-      "position": 55
-    },
-    {
-      "t": 8.5,
-      "joint": "LElbowYaw",
-      "velocity": 120,
-      "position": -25
-    },
-    {
-      "t": 9.0,
-      "joint": "LShoulderRoll",
-      "velocity": 80,
-      "position": 25
-    },
-    {
-      "t": 9.0,
-      "joint": "LElbowYaw",
-      "velocity": 120,
-      "position": -90
-    },
-    {
-      "t": 9.5,
-      "joint": "LShoulderRoll",
-      "velocity": 80,
-      "position": 55
-    },
-    {
-      "t": 9.5,
-      "joint": "LElbowYaw",
-      "velocity": 120,
-      "position": -25
-    },
-    {
-      "t": 10.0,
-      "joint": "LShoulderRoll",
-      "velocity": 80,
-      "position": 25
-    },
-    {
-      "t": 10.0,
-      "joint": "LElbowYaw",
-      "velocity": 120,
-      "position": -90
+      "t": 6.0,
+      "joint": "HeadYaw",
+      "velocity": 25,
+      "position": 0
     }
   ]
 }

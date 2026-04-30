@@ -3,6 +3,7 @@ import os
 import json
 import time
 import pathlib
+from datetime import datetime
 from typing import List, Dict, Optional, Tuple
 
 # --- Google Gemini (modern SDK) ---
@@ -30,6 +31,7 @@ JOINT_META   = JOINT_INFO_DIR / f"{ROBOT_NAME}_joint_meta.json"   # joint limits
 GESTURE_JSON = RUN_INFO_DIR / "gesture_current.json"             # controller watches and auto-plays
 RUN_REPORT   = RUN_INFO_DIR / "gesture_run_report.json"          # written by Supervisor
 RUN_VIDEO    = RUN_INFO_DIR / "gesture_run.mp4"                  # recorded by Supervisor
+THOUGHT_LOG  = RUN_INFO_DIR / "thought_log.txt"                  # accumulated thought summaries
 
 # -------------------------
 # Config
@@ -87,6 +89,22 @@ def limits_text(meta: Dict) -> str:
         if isinstance(mn, (int, float)) and isinstance(mx, (int, float)):
             lines.append(f"{name}: [min: {mn:.3f}, max: {mx:.3f}, home: {mh:.3f}]")
     return "\n".join(lines)
+
+def save_thoughts(response, iteration: int) -> None:
+    """Extract thought parts from a response and append them to the thought log."""
+    thoughts = []
+    for part in response.candidates[0].content.parts:
+        if part.thought and part.text:
+            thoughts.append(part.text)
+    if not thoughts:
+        return
+    RUN_INFO_DIR.mkdir(parents=True, exist_ok=True)
+    with open(THOUGHT_LOG, "a", encoding="utf-8") as f:
+        stamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        f.write(f"=== Iteration {iteration} | {stamp} ===\n")
+        for t in thoughts:
+            f.write(t + "\n")
+        f.write("\n")
 
 def write_gesture_file(gesture: Dict) -> float:
     gesture["units"] = "degrees"
@@ -149,6 +167,7 @@ def generate_gesture_json(
     sys_instr: str,
     ref_video_bytes: Optional[bytes] = None,
     ref_video_fps: int = 10,
+    iteration: int = 1,
 ) -> Dict:
     # Load joint metadata and create condensed joint info
     meta = load_meta()
@@ -178,13 +197,14 @@ def generate_gesture_json(
             message=parts,
         )
     
-    # Print thoughts
+    # Print and save thoughts
+    save_thoughts(response, iteration)
     for part in response.candidates[0].content.parts:
         if part.thought:
             print("Thought summary:")
             print(part.text)
             print()
-    
+
     # Extract JSON from response
     response_text = response.text.strip()
     
@@ -219,6 +239,7 @@ def refine_gesture_json(
     report: Dict,
     video_bytes: bytes,
     user_feedback: bool,
+    iteration: int = 1,
 ) -> Dict:
     fell = report.get("fell", False)
     secs = report.get("total_seconds")
@@ -266,6 +287,8 @@ Continue to return the new json."""
         print(f"Warning: Refinement JSON mode failed ({e}), try again")
         response = chat.send_message(parts)
         
+    # Print and save thoughts
+    save_thoughts(response, iteration)
     for part in response.candidates[0].content.parts:
         if not part.text:
             continue
@@ -273,7 +296,7 @@ Continue to return the new json."""
             print("Thought summary:")
             print(part.text)
             print()
-    
+
     # Extract and parse JSON
     response_text = response.text.strip()
     if response_text.startswith('```json'):
@@ -353,8 +376,12 @@ def main():
         goal = input("> ").strip()
     sys_instr = system_instruction(meta, goal, reference_video_path is not None)
         
+    # Clear thought log for this run
+    if THOUGHT_LOG.exists():
+        THOUGHT_LOG.unlink()
+
     print(f"\n=== Iteration 1/{MAX_ITERS} ===")
-    gesture = generate_gesture_json(chat, sys_instr, ref_video_bytes=ref_video_bytes)
+    gesture = generate_gesture_json(chat, sys_instr, ref_video_bytes=ref_video_bytes, iteration=1)
     
     print(f"Received {len(gesture.get('actions', []))} actions.")
     write_mtime = write_gesture_file(gesture)
@@ -366,7 +393,7 @@ def main():
     for it in range(2, MAX_ITERS+1):
         print(f"\n=== Iteration {it}/{MAX_ITERS} ===")
         refined = refine_gesture_json(
-            chat, goal, report, video_bytes, user_feedback,
+            chat, goal, report, video_bytes, user_feedback, iteration=it,
         )
         print(f"Received {len(refined.get('actions', []))} actions.")
 

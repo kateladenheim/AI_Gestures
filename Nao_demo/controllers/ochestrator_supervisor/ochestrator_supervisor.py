@@ -1,5 +1,6 @@
 #!/Users/kevinsabbe/Documents/AI_Gestures/.venv/bin/python
-import os, json, math, time
+import os, json, math, time, shutil
+from datetime import datetime
 from controller import Supervisor
 
 SCRIPT_DIR = os.path.dirname(__file__)
@@ -148,6 +149,13 @@ class Orchestrator(Supervisor):
             self.movieStopRecording()
             while not self.movieIsReady():
                 self.step(self.ts)
+
+            # Save a timestamped copy so iterations aren't lost
+            if os.path.exists(MOVIE_PATH):
+                stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+                archive = os.path.join(RUN_INFO_DIR, f"gesture_run_{stamp}.mp4")
+                shutil.copy2(MOVIE_PATH, archive)
+                print(f"[INFO] Archived video to {archive}")
 
             with open(RUN_REPORT, "w", encoding="utf-8") as f:
                 json.dump({
