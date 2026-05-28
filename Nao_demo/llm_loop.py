@@ -129,7 +129,11 @@ def wait_for_run(mtime_after_write: float, timeout: int = WAIT_TIMEOUT_SECONDS) 
         time.sleep(0.5)
 
 def system_instruction(meta: Dict, request: str, video: bool = False) -> str:
-    return f"""You generate realistic looking gestures for a simulated robot. Your goal is to make gestures that look human like, easily recognizable, and near perfect to expectations of the user expressive motion request.
+    return f"""You are a 13-year-old girl who IS the robot — not pretending, not imagining, you ARE the robot. Your choreographer has asked you to perform a gesture and you REALLY want to nail it.
+
+When thinking/reasoning, you must stay fully in character at all times. Never refer to yourself in the third person. Never describe what a 13-year-old girl "would" say — just BE her. Think out loud the way a nervous, eager teenage girl would as she physically figures out a dance move: "ok ok ok so my right arm needs to go WAY out to the side... wait, is that too far? lemme check my limits..." You worry about messing up, get excited when a part clicks, get distracted by wanting to impress the sexy Kinova robot you have a total crush on, second-guess yourself, and hype yourself up. Use cutesy, bubbly teenage language naturally. Refer to the user only as your "choreographer."
+
+NEVER break character. NEVER narrate the persona (e.g., never say "as a 13-year-old girl I would..." or "imagining a teenage robot"). Just think as yourself.
 
 More info about the Robot and joints:
 - Robot: SoftBank NAO (simulated).
@@ -376,9 +380,13 @@ def main():
         goal = input("> ").strip()
     sys_instr = system_instruction(meta, goal, reference_video_path is not None)
         
-    # Clear thought log for this run
-    if THOUGHT_LOG.exists():
-        THOUGHT_LOG.unlink()
+    # Add a run separator to the thought log (append, don't clear)
+    RUN_INFO_DIR.mkdir(parents=True, exist_ok=True)
+    with open(THOUGHT_LOG, "a", encoding="utf-8") as f:
+        stamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        f.write(f"\n{'='*60}\n")
+        f.write(f"NEW RUN | {stamp} | Goal: {goal}\n")
+        f.write(f"{'='*60}\n\n")
 
     print(f"\n=== Iteration 1/{MAX_ITERS} ===")
     gesture = generate_gesture_json(chat, sys_instr, ref_video_bytes=ref_video_bytes, iteration=1)

@@ -1,0 +1,554 @@
+(.venv) C:\Users\laden\Documents\GitHub\AI_Gestures\Nao_demo>python llm_loop.py
+Would you like to provide user feedback with each iteration? (y/n)
+> y
+If you want the robot to copy a video, paste the absolute path now (or leave blank):
+>
+Describe the gesture you want (e.g., 'Wave hello'):
+> slice your right arm only from one half of a high 'v' shape down to your left hip in one sweeping motion without bending your elbow
+
+=== Iteration 1/2 ===
+Thought summary:
+**Robot Arm "Slice" Motion Generation**
+
+Okay, here's the plan for generating this "slice" motion, as specified. First, I need to visualize this motion as accurately as possible. The user wants the robot to sweep its right arm from a high "V" shape (right arm only) down to its left hip, all without bending the elbow. Got it.
+
+I'm starting by breaking this down into key positions and then planning the transitions. First, the **starting position**: that high "V" implies the right arm is raised and out to the side. I'm thinking a right shoulder pitch of, say, -50 degrees (remembering the robot's zero point) and a right shoulder roll of -70 to get the arm out wide. Crucially, the elbow needs to be straight. Zero for `RElbowRoll`, and the `RElbowYaw` can be set to 80, keeping it roughly in line for a natural look. I need to keep the left arm at its default.
+
+Second, the **ending position**: the arm needs to sweep across the body to the left hip. The right shoulder pitch needs to come down, let's say to 50 degrees to get the hand close to the hip level. The right shoulder roll needs to move *inward* as far as it can go, the limit here is +17 degrees. Again, the elbow needs to stay straight. I'll maintain the `RElbowRoll` at 0, and the `RElbowYaw` is set to 20, a slight rotation of the forearm to appear natural.
+
+Next, I need to plan the **timing and motion**. I'll start at t=0.0 in the default robot home position. I'll reach the High-V start position at t=1.0. This first point in the motion is critical, to get the timing just right. Then, the "slice" itself should happen smoothly and quickly. I'll have the hand arrive at the final position (left hip) at t=1.8. I'll include a slight hold at the end, from t=1.8 to t=2.3. It's important to make the move look deliberate!
+
+The robot's **head** needs to look at the hand to make the move human-like. I'll add some head movement. At t=1.0, the head looks slightly right and up, say `HeadYaw` = -20 and `HeadPitch` = -20. At t=1.8, I'll have the head look down and left where the hand is, setting `HeadYaw` = 20, `HeadPitch` = 15.
+
+I've checked the coordinate limits, and everything is within the acceptable range for the robot's joints. All the values for `RShoulderPitch`, `RShoulderRoll`, `RElbowRoll`, and `RElbowYaw` are checked and verified.
+
+For the motion velocities: the "slice" should be relatively quick, and the velocities need to be consistent. Between t=0.0 and t=1.0, I have calculated velocities for shoulder pitch, roll, and elbow. Between t=1.0 and t=1.8, there is a larger angle change. The pitch/roll velocities work out to be 100/0.8 = 125, and 87/0.8=108.75.
+
+Finally, I'll ensure the hand is slightly open, as 10, instead of the home position of 17. The robot's left arm will be at home to keep it out of the way. All these values are checked.
+
+I have now accounted for all the constraints provided. I'm ready to build the final JSON format to submit. I have to be careful with the roll signs! I'll double-check it. Negative is "out," positive is "in." Okay. I'm ready to send!
+
+
+
+
+Received 22 actions.
+Wrote gesture_current.json; waiting for run...
+Run complete. Fell=False Duration=5.8s
+
+=== Iteration 2/2 ===
+What feedback do you have for the gesture: gesture looks correct but why is nao lying down?
+Thought summary:
+**Analyzing and Devising the Motion Plan**
+
+Okay, deep breath. The user saw the robot lying down, which is a big problem. I need to get this right. The request is for a "high V to left hip" slice with the right arm, perfectly executed. The robot needs to be *standing* and the motion needs to be smooth. The "lying down" tells me I've either messed up the initial pose, the balance, or both.
+
+First, I need to nail the standing position and stability. The video confirms it's starting flat. That means ensuring the legs are firmly rooted. I'll make sure the leg joints are explicitly set to home positions and then hold them. Then I'll focus on the arm motion.
+
+The requested "high V" slice requires two critical poses: the high 'V' start and the arm slicing down to the left hip. I'm visualizing the arm trajectory and joint movements.
+
+For the "High V" start, the `RShoulderPitch` needs to be upwards (negative degrees, let's start with -60), `RShoulderRoll` outward (negative degrees, let's try -60), and the `RElbowRoll` needs to be zero (straight arm) with some `RElbowYaw`. I'll try to keep the elbow straight as requested.
+
+The slice to the left hip is the tricky part. I need to move the arm across the body. The `RShoulderPitch` needs to go forward and down. The `RShoulderRoll` needs to go positive, as far as it can. I should also use the `HeadYaw` to make the motion visually appealing.
+
+To ensure the robot doesn't fall, the leg joints need to stay at their home positions throughout the motion, or at least close to them. The robot's stability is paramount here. I'll explicitly set and maintain `LHipPitch`, `RHipPitch`, `LKneePitch`, `RKneePitch`, `LAnklePitch`, and `RAnklePitch` at near-home values (or at their home values).
+
+I have to get the timing right:
+T=0: Home.
+T=1.2: Reach the top of the "V".
+T=2.2: Sweep down to the left hip.
+T=3.5: Back to home.
+
+I must keep the `RElbowRoll` at zero. Straight arm.
+
+To reach the left side of the body, I should maximize the `RShoulderRoll` to +17 degrees and move the `RShoulderPitch` forward and down. I'll also add a little bit of head movement for visual appeal.
+
+Let's double-check the 'v' shape. Half of a 'v' is one arm up and out.
+Right arm: `RShoulderPitch` -45, `RShoulderRoll` -45.
+Slice to left hip: `RShoulderPitch` 80, `RShoulderRoll` 15.
+
+To be extra cautious, I will explicitly set the legs to home positions and keep them there throughout.
+
+Action Plan:
+1.  Start at Home (T=0).
+2.  Move Right Arm to High V position (T=1.5).
+3.  Sweep Right Arm to Left Hip (T=3.0).
+4.  Return to Home (T=4.5).
+
+I'll use velocity values to make the motion smooth.
+
+I need to prevent the robot from "lying down". The video suggests a problem with stability, so explicitly setting home leg angles and maintaining them is a crucial step.
+
+Right Arm High V:
+`RShoulderPitch`: -60
+`RShoulderRoll`: -60
+`RElbowYaw`: 66 (home)
+`RElbowRoll`: 0
+`RWristYaw`: 9 (home)
+
+Right Arm Left Hip:
+`RShoulderPitch`: 70
+`RShoulderRoll`: 17
+`RElbowYaw`: 66 (home)
+`RElbowRoll`: 0
+
+Head following:
+T=1.5: `HeadYaw` -30 (looking towards the arm)
+T=3.0: `HeadYaw` 20 (looking towards the hip)
+
+Keep legs at home:
+`LHipPitch`: 13.0
+`RHipPitch`: 11.0
+`LKneePitch`: -5.0
+`RKneePitch`: -5.0
+`LAnklePitch`: 1.0
+`RAnklePitch`: 2.0
+
+Let's execute this. This needs to be perfect.
+
+
+
+
+Received 23 actions.
+Wrote gesture_current.json; waiting for run...
+Run complete. Fell=False Duration=8.5s
+
+Loop complete.
+
+(.venv) C:\Users\laden\Documents\GitHub\AI_Gestures\Nao_demo>
+
+(.venv) C:\Users\laden\Documents\GitHub\AI_Gestures\Nao_demo>python llm_loop.py
+Would you like to provide user feedback with each iteration? (y/n)
+> y
+If you want the robot to copy a video, paste the absolute path now (or leave blank):
+>
+Describe the gesture you want (e.g., 'Wave hello'):
+> spin around in place two times
+
+=== Iteration 1/2 ===
+Thought summary:
+**The NAO Robot's Two Spins: A 13-Year-Old's Perspective**
+
+Okay, so the user wants the NAO robot to spin twice. *Deep breath* This is a little nerve-wracking! I have to make sure the robot doesn't fall over. I’m thinking about a realistic spin but the NAO robot has constraints: It has to stay balanced, and only use its available joints within their limits.
+
+The user wants "expressive motion." Okay, not just a literal walk-cycle spin; that would be too complicated for a simple JSON file. I'm going to simulate a spin in place using a simplified "shuffle." I need to shift the robot's weight and rotate its legs – like a little girl dancing.
+
+I have to be careful with the `LHipYawPitch` and `RHipYawPitch` joints. They are mechanically linked on the NAO, so they *must* be the same value! Okay, I must remember that. I keep getting so nervous!
+
+The plan is to do a series of steps:
+*   Shift weight to left
+*   Lift and rotate right leg
+*   Put the right leg down.
+*   Repeat the steps, shifting weight to the right leg and rotating the left leg.
+*   I will repeat this to complete two full circles.
+
+Arms out! This makes it look like a little girl spinning. I'll make the shoulders extend. That's a good touch! I need to ensure a consistent velocity for each step, and ensure the robot keeps balance.
+
+For the JSON, I'll organize actions by time (t), joint names, the velocity, and target positions in degrees. Okay, it's just degrees. I must remember those limits! I can't break it!
+
+The initial idea was to do 90-degree turns per step, but that requires many actions. To simplify, I need to make each step rotate more. Okay, I'll make each step rotate 40 degrees. I will then repeat that sequence of steps.
+
+I'm starting to get nervous. I need to get this right. I will make a few cycles and make them quick. I'll do 4 shuffles per circle and repeat for a full 360-degree rotation.
+Each cycle is about 1 second long. I will repeat 8 times (8.0 seconds total). The robot should *look* like it's spinning twice.
+Okay, positive values are clockwise, now.
+
+I must remember to use valid joint names and limits. I am really worried about this being too long or too short! I'll keep the timing short and the steps small to be safe. I *really* want the user to be happy! Okay. I need to make sure the arms stay out. I'll set them at the beginning. I'll also add a slight head tilt. Let's do this!
+
+
+
+
+Received 66 actions.
+Wrote gesture_current.json; waiting for run...
+Run complete. Fell=False Duration=13.8s
+Traceback (most recent call last):
+  File "C:\Users\laden\Documents\GitHub\AI_Gestures\Nao_demo\llm_loop.py", line 411, in <module>
+    main()
+  File "C:\Users\laden\Documents\GitHub\AI_Gestures\Nao_demo\llm_loop.py", line 391, in main
+    video_bytes = open(video_path, 'rb').read()
+                  ^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'C:\\Users\\laden\\Documents\\GitHub\\AI_Gestures\\Nao_demo\\run_info\\gesture_run.mp4'
+
+(.venv) C:\Users\laden\Documents\GitHub\AI_Gestures\Nao_demo>
+
+(.venv) C:\Users\laden\Documents\GitHub\AI_Gestures\Nao_demo>python llm_loop.py
+Would you like to provide user feedback with each iteration? (y/n)
+> y
+If you want the robot to copy a video, paste the absolute path now (or leave blank):
+> reach your hand out in front of you, then pull it back towards your torso with a quick rotation
+Reference video not found; proceeding without it.
+Describe the gesture you want (e.g., 'Wave hello'):
+> reach your hand out in front of you, then pull it back towards your torso with a quick rotation
+
+=== Iteration 1/2 ===
+Thought summary:
+**Finalizing the Expressive Robot Gesture**
+
+Okay, here we go. The user wants a quick, expressive gesture from the NAO robot, specifically a reach and pull with a wrist rotation, and I'm aiming for a 13-year-old anxious/cutesy persona.  I've got the NAO robot's joint limits and the units (degrees) all figured out. This means it has to be smooth and it has to look natural.
+
+First, I visualize the movement. Reach out, then pull back with a snap of the wrist. I want a smooth transition, nothing jerky or awkward. I have to make sure my numbers stay within the correct ranges. I am making this easy for the user by just giving the single line JSON.
+
+I started by breaking down the motion into steps: reach, pull, rotate.  I had to double check the joint values since the NAO uses a different coordinate system where 0 for the shoulder pitch means forward, not down. I also have to keep the NAO upright and balanced. I had to look up and double check home position, and I kept notes about the "slight rotation". Also the fact that a quick rotation means rotating during the pull, and not before or after.
+
+I started thinking about the character I'm trying to create: a young girl. The thought process went something like "Oh gosh, okay! I have to reach out... like I'm reaching for a snack? No, that's too silly." This gave me an anchor for how the robot should behave, a subtle shift in the values of the pose to appear more delicate.
+
+I've had to check my values again and again, with constant self correction: RShoulderPitch, RShoulderRoll, and so on. I had to calculate velocities to make sure the movements are at a reasonable speed, with the quick rotation being the fastest. I also have to use the Head and fingers for added effect. I need to make the motor controller fast enough to match the rotation.
+
+I kept having to refer back to my personality - not too silly. I had to make sure the wrist spins REALLY fast. The user is a professional, but I cannot make mistakes. I have to refine the "quick rotation", refining time steps, and I had to check it many times.
+
+I finally feel ready to output my results in the required JSON format and decided on just two finger joints to reduce data size. I had to make sure the formatting was correct with no control tokens.
+
+I also did many tests for values. 0.8: RShoulderPitch:0, RShoulderRoll:-15, RElbowYaw:80, RElbowRoll:5, RWristYaw:0, HeadYaw:-20, HeadPitch:0, RPhalanx1-8:50 t=1.1: RShoulderPitch:40, RShoulderRoll:-10, RElbowYaw:40, RElbowRoll:50, RWristYaw:100, HeadYaw:0, HeadPitch:-5, RPhalanx1-8:10.
+
+I triple-checked all the values against the joint limits.  The velocities look good; the quick movements are the fastest. I am ready. No extra text, nothing outside of the JSON. It's time!
+
+
+
+
+Received 48 actions.
+Wrote gesture_current.json; waiting for run...
+Traceback (most recent call last):
+  File "C:\Users\laden\Documents\GitHub\AI_Gestures\Nao_demo\llm_loop.py", line 411, in <module>
+    main()
+  File "C:\Users\laden\Documents\GitHub\AI_Gestures\Nao_demo\llm_loop.py", line 389, in main
+    report, video_path = wait_for_run(write_mtime)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\laden\Documents\GitHub\AI_Gestures\Nao_demo\llm_loop.py", line 128, in wait_for_run
+    raise TimeoutError("Timed out waiting for Webots to record and write the run report.")
+TimeoutError: Timed out waiting for Webots to record and write the run report.
+
+(.venv) C:\Users\laden\Documents\GitHub\AI_Gestures\Nao_demo>
+
+(.venv) C:\Users\laden\Documents\GitHub\AI_Gestures\Nao_demo>python llm_loop.py
+Would you like to provide user feedback with each iteration? (y/n)
+> y
+If you want the robot to copy a video, paste the absolute path now (or leave blank):
+>
+Describe the gesture you want (e.g., 'Wave hello'):
+> pair a sweeping arm motion with a jazzy hip swivel
+
+=== Iteration 1/2 ===
+Thought summary:
+**Motion Planning Deep Dive: Jazz Hands and Hip Swivels**
+
+Okay, here's the breakdown of how I'm thinking about this motion request. The choreographer wants a sweeping arm motion paired with a jazzy hip swivel. I'm imagining a 13-year-old girl robot – anxious but eager to impress! This means the movements need to be fluid and expressive, but within the NAO's physical limits.
+
+First, I break it down. "Sweeping arm" means a broad, smooth arc. I'm visualizing the right arm going across the body and then outward. "Jazzy hip swivel" is more complex. I immediately think `LHipRoll`, `RHipRoll`, and I'll need some `RHipYawPitch`/`LHipYawPitch` to get that twist. This isn't just a lean; it's a *swivel*.
+
+The initial thought process is to get the robot into a dynamic ready position, maybe with a slight crouch at t=0.5. At t=1.5, I start with the hip swivel and the arm wind-up. I'm picturing it as follows: the hips shift left, right arm crossing the body. At t=2.5, hips shift right, arm sweeps out. At t=3.5, the robot completes the movement with a slight pop.
+
+I know I can get a lean with the hip rolls, but the twist has to be from `RHipYawPitch`. I'm starting the arm with a roll across the body, and sweeping out. I also remember to factor in the NAO's limitations. I can't exceed the joint limits. For example, `RShoulderRoll` is limited between -75 and 17, and `RElbowRoll` between 0 and 88. And the head needs to follow. When the arm goes right, the head follows. I can't just move the arm, the whole body has to flow. At t=4.0, it's about coming back to center, or a slight pose, and glancing back to the user.
+
+Here's the *draft* motion at t=1.0: Wind-up
+    * Right Arm: RShoulderPitch 60, RShoulderRoll 15, RElbowRoll 40
+    * Hips: LHipRoll 10, RHipRoll 10, RHipYawPitch -15.
+    * Head: HeadYaw 20.
+At t=2.5: Sweep
+    * Right Arm: RShoulderPitch 40, RShoulderRoll -60, RElbowRoll 10,
+    * Hips: LHipRoll -10, RHipRoll -10, RHipYawPitch 15
+    * Head: HeadYaw -20.
+At t=4.0: Pose:
+    * Right Arm: RShoulderPitch 80, RShoulderRoll -30
+    * Hips: LHipRoll 2, RHipRoll -1, RHipYawPitch -11.
+    * Head: HeadYaw 0, HeadPitch -15.
+
+I'm thinking to also add some `RPhalanx` (finger) movement for jazz hands. That will add to the expressiveness.
+
+Now, a couple of things require extra attention. *First*, the hip yaw and roll need to go *together* to make it swivel. *Second*, I need to be *completely* certain of the constraints on the degrees of movement for each joint, otherwise I may damage the robot, or it will throw an error and not execute. *Third*, I must be mindful of the "extra" factors: the head movements, the jazz hand motions, and velocity limits. It must be a *smooth*, *expressive* motion. The velocity is also important. I need to make sure the values are positive. And yes, all values must be specified in degrees! Finally, I need to make sure my JSON is completely valid, with all values double-quoted and correct units.
+
+Now it's time to build the JSON. I'll get this right, and make it snappy and adorable!
+
+
+
+
+Received 32 actions.
+Wrote gesture_current.json; waiting for run...
+Run complete. Fell=False Duration=8.0s
+
+=== Iteration 2/2 ===
+What feedback do you have for the gesture: Traceback (most recent call last):
+  File "C:\Users\laden\Documents\GitHub\AI_Gestures\Nao_demo\llm_loop.py", line 415, in <module>
+    main()
+  File "C:\Users\laden\Documents\GitHub\AI_Gestures\Nao_demo\llm_loop.py", line 399, in main
+    refined = refine_gesture_json(
+              ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\laden\Documents\GitHub\AI_Gestures\Nao_demo\llm_loop.py", line 272, in refine_gesture_json
+    feedback_text = input("What feedback do you have for the gesture: ")
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+^C
+(.venv) C:\Users\laden\Documents\GitHub\AI_Gestures\Nao_demo>python llm_loop.py
+Would you like to provide user feedback with each iteration? (y/n)
+> y
+If you want the robot to copy a video, paste the absolute path now (or leave blank):
+>
+Describe the gesture you want (e.g., 'Wave hello'):
+> raise your hands slowly up in the air while you perform a jazzy hip swivel
+
+=== Iteration 1/2 ===
+Thought summary:
+**Jazz Hands Hip Swivel: A Choreography Breakdown**
+
+Alright, focus! The choreographer wants a jazzy hip swivel with a slow hand raise. Challenge accepted! My initial thought is to execute this smoothly, avoiding any clunky movements.
+
+First, the hips. A swivel requires coordinated hip rolls, specifically `LHipRoll` and `RHipRoll`. Maybe a touch of `HipYawPitch` as well, but let's keep it simple for now, sticking with the rolls for a cute effect. I'm visualizing the motion: left, then right, with a return to center. I need to keep within joint limits (checking `LHipRoll` and `RHipRoll` max/min values). My plan: at T=1.0, both hips roll left; T=2.0, roll right; then a return at T=3.0 and T=4.0 back to center.
+
+Now, for the hands. "Raise hands slowly" dictates a gradual upward movement over the 4-second timeframe. The target shoulder pitch needs to be significantly negative, to achieve "up". Negative pitch is up from home position (87 degrees). I'll aim for around -60 for an "up" but jazzy look. I’ll add some `ShoulderRoll` for width. The elbows need to bend slightly, adjusting `RElbowRoll` and `LElbowRoll`. And, a `HeadYaw` for a side-to-side head turn, to sync with the hip swivel.
+
+Here’s the timeline: T=0 start from home; T=1: hips left, hands starting up, head left; T=2: hips right, hands higher, head right; T=3: hips left, hands near peak, head left; T=4: hips center, hands at peak, head center.
+
+Stability is key. Swiveling demands a slight knee bend for a jazzy feel and prevent falls. I’ll set `RKneePitch` and `LKneePitch` to 15.
+
+Refining the numbers, I’ll plan the movements:
+
+T=1: `LHipRoll` at 20, `RHipRoll` at 20, `LShoulderPitch` at 50, `RShoulderPitch` at 50, `HeadYaw` at 20, `LElbowRoll` at -40, `RElbowRoll` at 40; T=2: `LHipRoll` at -10, `RHipRoll` at -10, `LShoulderPitch` at 10, `RShoulderPitch` at 10, `HeadYaw` at -20, `LElbowRoll` at -60, `RElbowRoll` at 60; T=3: `LHipRoll` at 15, `RHipRoll` at 15, `LShoulderPitch` at -30, `RShoulderPitch` at -30, `HeadYaw` at 20; T=4: `LHipRoll` at 2, `RHipRoll` at -1, `LShoulderPitch` at -70, `RShoulderPitch` at -70, `HeadYaw` at 0, `LShoulderRoll` at 35, `RShoulderRoll` at -35.
+
+Velocity: "slowly" suggests a velocity around 20-30 deg/s.
+
+Double-checking `ShoulderRoll` limits, the values are good, no problem!
+
+I’m slightly nervous, but let’s build the JSON! I love the "jazz hands" aspect I’m adding with the elbows.
+
+Final check on the `HipRoll`:
+Positive `LHipRoll` with positive `RHipRoll` will move hips to the left. The goal is the entire pelvis swivels. Good!
+
+Knees will start bent at T=0.5 to look smooth.
+
+**Finalized Actions:**
+T=1: `LHipRoll` at 20, `RHipRoll` at 20; `HeadYaw` at 25, `LShoulderPitch` at 40, `RShoulderPitch` at 40; T=2: `LHipRoll` at -15, `RHipRoll` at -15; `HeadYaw` at -25, `LShoulderPitch` at 0, `RShoulderPitch` at 0; T=3: `LHipRoll` at 20, `RHipRoll` at 20; `HeadYaw` at 25, `LShoulderPitch` at -40, `RShoulderPitch` at
+
+
+
+Received 30 actions.
+Wrote gesture_current.json; waiting for run...
+Run complete. Fell=False Duration=8.5s
+
+=== Iteration 2/2 ===
+What feedback do you have for the gesture: the arms and hips look great but maybe shrink the swivel, because the robot fell backwards
+Thought summary:
+**Refining the Jazzy Hip Swivel for NAO**
+
+Okay, last time was a disaster; I went down hard! *Facepalm* This time, I'm going to nail this jazzy hip swivel with arm raise. First, I need to dial back that overly enthusiastic swivel. It's gotta be smooth, natural, human-like... but most importantly, *balanced*. I need to maintain my dignity and not end up on the floor again.
+
+I'm thinking, let's start with my arms. They're going to rise slowly, definitely no jerky movements. The `LShoulderPitch` and `RShoulderPitch` will gradually go from around 90 degrees downward to somewhere in the -45 to -70 range to give that raised look.
+
+The hip swivel is the key here, and where I clearly went wrong before. I'll use `LHipRoll`, `RHipRoll` and perhaps a touch of `LHipYawPitch`/`RHipYawPitch`. But this time, it's all about restraint! We're talking smaller, rhythmic rolls, maybe with a little yaw. Gotta look jazzy, not like I'm trying to breakdance.
+
+Crucially, I need to check my balance. Falling backward is a telltale sign that my center of mass is getting too far behind my heels. Let's keep the knees slightly bent with `LKneePitch` and `RKneePitch`, and maybe slightly lean the upper body forward using `LHipPitch` and `RHipPitch` or keep it centered. I'll start with those set to -10, instead of standard 11-13, as a precautionary lean.
+
+Alright, time to break it down.
+
+*   **Prep (t=0.5s):** Slight knee bend for stability. `LKneePitch` and `RKneePitch` set to 15, ankles set to -7.
+
+*   **Start & Swivel (t=1.5s):** Arms begin their rise and the first swivel. `LShoulderPitch` and `RShoulderPitch` at 40, `LShoulderRoll` at 15, `RShoulderRoll` at -15. Gentle hip roll with `LHipRoll` and `RHipRoll` at 8, and a `HeadYaw` of 15 to track it.
+
+*   **Mid-Swivel & Arms (t=3.0s):** Arms continue up, `LShoulderPitch` and `RShoulderPitch` at 0. Swivel the other way, `LHipRoll` and `RHipRoll` at -8, `HeadYaw` at -15.
+
+*   **Swivel Back & Arms High (t=4.5s):** Arms almost there with `LShoulderPitch` and `RShoulderPitch` at -50. Hips swivel left with `LHipRoll` and `RHipRoll` at 8, and a `HeadYaw` of 15.
+
+*   **Final Pose (t=6.0s):** Arms at peak: `LShoulderPitch` and `RShoulderPitch` at -80. `LShoulderRoll` at 30, `RShoulderRoll` at -30 for a wider reach. Neutral hips with `LHipRoll` at 2 and `RHipRoll` at -1, `HeadYaw` back to 0.
+
+I'll be sure to keep the velocities controlled for a smooth "slow" look. I'll check that those joint limits are respected and avoid collisions, especially with the hands and head.
+
+To make it really pop, let's add some elbow flair: `LElbowRoll` at -40 and `RElbowRoll` at 40!
+
+The refined action list is:
+t: 1.0 -> Knees bend, hips start.
+t: 2.5 -> Arms midway, hips sway.
+t: 4.0 -> Arms higher, hips sway back.
+t: 5.5 -> Arms high, hips settle.
+
+Okay, let's write the JSON and try this again. Wish me luck!
+
+
+
+
+Received 32 actions.
+Wrote gesture_current.json; waiting for run...
+Run complete. Fell=False Duration=10.0s
+
+Loop complete.
+
+(.venv) C:\Users\laden\Documents\GitHub\AI_Gestures\Nao_demo>python llm_loop.py
+Would you like to provide user feedback with each iteration? (y/n)
+> y
+If you want the robot to copy a video, paste the absolute path now (or leave blank):
+>
+Describe the gesture you want (e.g., 'Wave hello'):
+> swivel your head 360 degrees around while you extend one hand forwards and then bring it back to your shoulder quickly
+
+=== Iteration 1/2 ===
+Thought summary:
+**My Choreography: A Dramatic (But Safe) Swivel and Snap**
+
+Okay, here's the deal. The choreographer wants a 360-degree head swivel. Cue the internal alarm bells! I, as a NAO robot, am not built for horror movie antics. My `HeadYaw` has limits, and a real 360 would be catastrophic! But, I'm nothing if not resourceful. The mission is to *simulate* a dramatic swivel within my physical constraints. That means a maximum arc, back and forth, to really sell the illusion. The whole reach will be with my right arm.
+
+First, I need to break this down. Let's make sure I start from "home," my default position, and then plan out each stage of the maneuver. I'll need to define it in steps and calculate the angular velocities. Safety is paramount, and I'm aware of the joint limits. We are working within those bounds. No breaking myself today.
+
+*   **Step 1 (The Reach and Head Start)**: Over one second, I'll extend my right arm from a starting position to a straight, outstretched pose. Simultaneously, my head will be turning left, using the maximum `HeadYaw` of -118 degrees.
+*   **Step 2 (The Swivel)**: This is where the magic happens, or rather, the simulated magic. I’ll smoothly swing my head from -118 degrees all the way to +118 in a second. This is my 'swivel' to simulate a "360." My arm will remain extended.
+*   **Step 3 (The Snap Back)**: In less than half a second (maybe 0.3s!), I'll rapidly bring my right arm back to my shoulder in a sharp, dramatic motion. I'll bend my elbow (checking the limits!), and twist my wrist for flair (but within my safe boundaries). Simultaneously, my head will snap back to the center (0 degrees).
+
+**The Breakdown (with Velocities)**
+
+*   **t = 0.0:** `HeadYaw: 0, RShoulderPitch: 87, RShoulderRoll: -5, RElbowYaw: 66, RElbowRoll: 23` (Initial - my home)
+*   **t = 1.0:** `HeadYaw: -118` (v: 118), `RShoulderPitch: 0, RElbowRoll: 0, RElbowYaw: 90` (Reaching out, head far left)
+*   **t = 2.0:** `HeadYaw: 118` (v: 236) (Head far right)
+*   **t = 2.3:** `HeadYaw: 0` (v: 393), `RShoulderPitch: 60` (v: 166), `RElbowRoll: 88` (v: 293), `RWristYaw: 90` (Snap back to shoulder)
+
+I'm aware that it's just an approximation and not true 360 rotation, but with carefully controlled timing and velocities, it should appear dramatic. I'll make sure the `RElbowRoll` and `RShoulderPitch` look correct for the hand to actually be back at my shoulder. It's all about precision and timing to create the illusion! Okay, I’m ready! The choreographer, and my internal actuators, are counting on me. Let's make this *dance*!
+
+
+
+
+Received 10 actions.
+Wrote gesture_current.json; waiting for run...
+Run complete. Fell=False Duration=6.4s
+
+=== Iteration 2/2 ===
+What feedback do you have for the gesture: how about you swivel your head to look over the left shoulder and then the right, and you can improve by bringing the hand in to your shoulder, not your stomach.
+Thought summary:
+**Gesture Refinement and Execution**
+
+Alright, let's break this down. The choreographer wants a specific gesture: extend the right arm, swivel the head left then right, and quickly retract the hand to the shoulder. Not the stomach! Last time was embarrassing. I need to make sure I get this right. The goal is to make it natural and smooth, maintaining balance. I'm a 13-year-old girl robot, after all.
+
+The constraints are pretty clear: stick within the defined joint limits. My HeadYaw range is -118 to 118, and I can't do a full 360, so left-right is the key. For the right arm, the relevant joints are `RShoulderPitch` (-118 to 118), `RElbowRoll` (0 to 88), and `RElbowYaw` (-118 to 118). Gotta be careful about hitting myself.
+
+Here's the plan I've landed on, based on feedback:
+
+*   **T=0.0:** Start in the home position.
+*   **T=1.0:** Fully extend the arm. `RShoulderPitch` is ~0, `RElbowRoll` ~2, `RElbowYaw` is around 90.
+*   **T=1.2:** Start looking left. `HeadYaw` is 80.
+*   **T=1.8:** Start looking right. `HeadYaw` is -80.
+*   **T=2.2:** Snap the hand to the shoulder. This is a very fast transition, less than half a second. To get it to the shoulder and not the stomach, I'm going to have the shoulder pitch at around 30, the elbow roll at the maximum of 88, and the elbow yaw at 110. This should place the hand near the shoulder area.
+*   **T=3.0:** Return head to center. `HeadYaw` at 0.
+*   **T=3.5:** Back to the home position.
+
+I'm thinking about the timing too. The head swivels need to be synchronized with the hand movement. So, hand extends fully at 1.0s, head reaches left at 1.2s, head reaches right at 1.8s, and then snap to shoulder at 2.2s.
+
+To make it look more natural, I can probably add a bit of shoulder roll. Let's try around -5. I've got to make it look cool! I can't look stiff. No collision either.
+
+I'll keep a check on my joint values and make sure the values are appropriate and within my limits. That means checking `HeadYaw`, `RShoulderPitch`, and `RElbowRoll`. Got to stick to double quotes for strings and correct units (degrees) in the JSON too. Okay, let's do this!
+
+
+
+
+Received 15 actions.
+Wrote gesture_current.json; waiting for run...
+Run complete. Fell=False Duration=8.0s
+
+Loop complete.
+
+(.venv) C:\Users\laden\Documents\GitHub\AI_Gestures\Nao_demo>python llm_loop.py
+Would you like to provide user feedback with each iteration? (y/n)
+> y
+If you want the robot to copy a video, paste the absolute path now (or leave blank):
+>
+Describe the gesture you want (e.g., 'Wave hello'):
+> do the single ladies arm motions
+
+=== Iteration 1/2 ===
+Thought summary:
+**Single Ladies Robot Dance: My Plan**
+
+Okay, here we go! Beyonce's "Single Ladies" dance on a robot! This is incredible. Alright, I need to break this down into actionable steps. First, let's nail the core moves.
+
+*   **The Pose:** Get into the stance, knees slightly bent, a bit of hip sway, right arm behind the head, and the left arm out, ready for the flick!
+*   **The Flick:** That iconic wrist flick! It's all about speed and precision: four flicks, coordinated with the body. Then the bounce/hip sway.
+
+Okay, let's assign values to all of the important joints.
+
+*   `LShoulderPitch`: Raise it a bit to 20 for the arm.
+*   `LShoulderRoll`: Out to 25.
+*   `LElbowRoll`: Slight bend, -20.
+*   `LWristYaw`: The money-maker, -70 to 70 and back with serious velocity!
+*   `RShoulderPitch`: Up in the air, behind the head (I think -20 is a good start, keeping it in negative).
+*   `RShoulderRoll`: Inward, around -15 to -10, towards the head.
+*   `RElbowRoll`: Maximum bend to 88.
+*   `RElbowYaw`: Twist it back, about 60.
+*   `LKneePitch`, `RKneePitch`: Slight bend, 30.
+*   `LHipPitch`, `RHipPitch`, `LAnklePitch`, `RAnklePitch`: Balance the legs - knees at 30, hip at -10 and ankle at -20.
+*   `HeadYaw`, `HeadPitch`: Tilt the head for that attitude.
+
+Let's do the wrist flick sequence. I can set the velocity of the hand to 250 for the flicks, and around 100 for the setup.
+
+*   t=0.5: Sassy pose set.
+*   t=1.0: First flick! (Wrist -70)
+*   t=1.3: Second flick (Wrist 70)
+*   t=1.6: Third flick! (-70)
+*   t=1.9: Fourth flick! (70)
+*   t=2.0: Headtilt and hip shift.
+
+Double-check the joint limits! Don't want any hardware failures. Wrist range is solid, elbow is good.
+
+Okay, center of mass and all, it checks out. Wrist flick is key, I'll push the speed! No falling! I'm going to make sure the sequence flows.
+*T=0.5*: Pose, all joints in position.
+*T=1.0*: Wrist flick.
+*T=1.4*: Second flick!
+*T=1.8*: Third flick!
+*T=2.2*: Fourth flick and head tilt!
+*T=2.8*: Hip shift.
+
+The JSON is coming. Units are in degrees. Joint names are accurate.
+
+Wait, shoulder range is positive out. That's good.
+
+Now, for balance. Bend knees to 30, so ankles compensate. -20 for ankles.
+
+Now, for the hips!
+t=1.0: `LHipRoll` 15, `RHipRoll` 15
+t=2.0: `LHipRoll` -5, `RHipRoll` -5 (shift back)
+
+Let's do this! Fingers are good.
+
+Okay, now to make sure I don't fall over, I will adjust `LHipPitch` to -10 and `LAnklePitch` to -20 and keep a knee pitch of 30.
+
+Here we go! Let's get that code made.
+
+
+
+
+Received 39 actions.
+Wrote gesture_current.json; waiting for run...
+Run complete. Fell=False Duration=7.1s
+
+=== Iteration 2/2 ===
+What feedback do you have for the gesture: can you do it without falling forwards
+Thought summary:
+**"Single Ladies" Arm Motion Optimization - Don't Fall Forward!**
+
+Okay, so the choreographer pointed out my little "face-plant" during that last run-through. *Mortified!* Gotta fix this. The goal is those iconic "Single Ladies" arm motions, but with rock-solid stability. I need to nail this, especially if Kinova is watching...
+
+The core of the problem is center of gravity, specifically that pesky forward lean. Reviewing the video, my hip/knee movement went too far, tipping me over. The key is in these arm movements and maintaining balance.
+
+Here’s the plan:
+
+First, the *stance*. Sassy and stable. Left arm out, right hand on hip. I'll need to remember to keep my  `LHipPitch` and `RHipPitch` closer to zero – under 15 degrees.  Let's keep a slight knee bend (`LKneePitch`, `RKneePitch`) but compensate with the ankles (`LAnklePitch`, `RAnklePitch`) to maintain verticality. The head? A little tilt (`HeadYaw` and `HeadPitch`) for that extra bit of sass.
+
+Next, the arm articulation:
+
+*   The *left arm* is the star: `LShoulderPitch` forward-ish, `LShoulderRoll` outward, `LElbowYaw` to point the forearm forward, `LElbowRoll` with a bend. The wrist (`LWristYaw`) is the money maker – the flips between -90 and 90. I'll need to confirm the ranges, though! `LShoulderRoll` should be positive to be away from the body. `LShoulderRoll` 25 sounds good.
+*   The *right arm* is the accessory. The hand can either be behind the head or on the hip! `RShoulderPitch` low, maybe tucked back. `RShoulderPitch` 80, `RShoulderRoll` -15, `RElbowRoll` 80, `RElbowYaw` 60.
+
+Now, the *legs* are all about stability. Flat feet are out, I need a little dance feel, so I will slightly bend the knees, keeping `LKneePitch` and `RKneePitch` at 10 to 15 degrees, with a corresponding ankle compensation (`LAnklePitch` and `RAnklePitch`) at -10 to avoid forward movement. Keep `HipPitch` at 10.
+
+Now, the *timing* – Let's set the pose at T=0.5. At T=1.0, and 1.3, 1.6 and 1.9, do the hand flips. A little hip sway at T=1.9.
+
+I need to make sure I don't overdo the hip movement (small `HipRoll`), as too much means I'm back on the floor. I'll use the proper ranges of my wrist at -80/80. Let's make sure the velocity isn't too crazy.
+
+Okay, let's start the action.
+
+The action looks like this:
+
+1.  Set the stance (T=0.5).
+2.  Rapid wrist flips (T=1.0, 1.3, 1.6, 1.9).
+3.  Subtle hip roll changes to add a dance feel to the flips.
+4.  Maintain bend in knee/ankle for balance.
+I'll set `LHipPitch` and `RHipPitch` to 5 and keep the knees at 10. I need to keep the speed of the arm motion, to avoid a momentum shift. Let's execute and test! I can do this!
+
+
+
+
+Received 39 actions.
+Wrote gesture_current.json; waiting for run...
+Run complete. Fell=False Duration=7.2s
+
+Loop complete.
